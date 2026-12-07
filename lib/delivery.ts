@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Delivery fee rules (shared by cart, checkout and the order API)
+// Kandyan Arts — Delivery fee rules (shared by cart, checkout and the order API)
 // =============================================================
 //
 // Delivery is charged once per order, not per item:

@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Name pendant design styles for the live preview
+// Kandyan Arts — Name pendant design styles for the live preview
 // =============================================================
 //
 // Each catalogue design (product slug "name-pendant-design-<n>") maps to the

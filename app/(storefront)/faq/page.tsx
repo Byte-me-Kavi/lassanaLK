@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Answers about ordering personalized jewelry from Lassana LK: cash on delivery, 3–7 day production, islandwide delivery, materials and returns.",
+    "Answers about ordering pendants, medals, necklaces and wall art from Kandyan Arts: cash on delivery, 3–7 day production, islandwide delivery, materials and returns.",
   alternates: { canonical: "/faq" },
 };
 
@@ -23,7 +23,7 @@ const FAQS = [
     questions: [
       {
         q: "What payment methods do you accept?",
-        a: "We currently exclusively offer Cash on Delivery (COD) across Sri Lanka. You only pay when your jewelry is safely delivered to your hands.",
+        a: "We currently exclusively offer Cash on Delivery (COD) across Sri Lanka. You only pay when your order is safely delivered to your hands.",
       },
       {
         q: "How do I place an order?",
@@ -35,7 +35,7 @@ const FAQS = [
     category: "Customization & Crafting",
     questions: [
       {
-        q: "How long does it take to make personalized jewelry?",
+        q: "How long does it take to make a custom piece?",
         a: "Since each piece is custom-made to your exact specifications, crafting takes 3 to 7 business days. Delivery then takes 1 to 3 business days anywhere in Sri Lanka.",
       },
       {
@@ -43,7 +43,7 @@ const FAQS = [
         a: "We use high-quality materials, such as 18k Gold Plating over Brass or Sterling Silver. While highly resistant to tarnishing, we recommend keeping your jewelry away from harsh chemicals, perfumes, and excessive water exposure to maintain its shine for years.",
       },
       {
-        q: "Can I see a preview of my name pendant?",
+        q: "Can I see a preview of my custom design?",
         a: "Our website offers a general preview of the font style. For a more detailed mock-up, you can contact us via WhatsApp after placing your order, and our design team will assist you.",
       },
     ],
@@ -81,7 +81,7 @@ export default function FAQPage() {
   };
 
   return (
-    <div className="bg-brand-cream min-h-screen pb-20 pt-12">
+    <div className="bg-brand-sand min-h-screen pb-20 pt-12">
       <JsonLd data={faqJsonLd} />
       <div className="container-main max-w-4xl">
         <SectionHeading 
@@ -92,14 +92,14 @@ export default function FAQPage() {
         <div className="space-y-12 mt-12">
           {FAQS.map((group, groupIdx) => (
             <div key={groupIdx} className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-border">
-              <h2 className="text-2xl font-heading font-semibold text-brand-purple mb-6 pb-2 border-b border-border">
+              <h2 className="text-2xl font-heading font-semibold text-brand-ink mb-6 pb-2 border-b border-border">
                 {group.category}
               </h2>
               
               <Accordion className="w-full">
                 {group.questions.map((faq, idx) => (
                   <AccordionItem key={idx} value={`item-${groupIdx}-${idx}`}>
-                    <AccordionTrigger className="py-4 text-left text-[15px] font-semibold text-foreground hover:text-brand-purple hover:no-underline md:text-base">
+                    <AccordionTrigger className="py-4 text-left text-[15px] font-semibold text-foreground hover:text-brand-ink hover:no-underline md:text-base">
                       {faq.q}
                     </AccordionTrigger>
                     <AccordionContent className="text-[15px] leading-relaxed text-muted-foreground">
@@ -113,7 +113,7 @@ export default function FAQPage() {
         </div>
 
         {/* Still have questions CTA */}
-        <div className="mt-16 text-center bg-brand-purple text-white p-10 rounded-3xl relative overflow-hidden">
+        <div className="mt-16 text-center bg-brand-ink text-white p-10 rounded-3xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
           
           <div className="relative z-10">

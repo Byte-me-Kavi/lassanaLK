@@ -21,7 +21,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   };
 
   const arrowClass =
-    "press absolute top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-purple shadow-sm backdrop-blur-sm hover:bg-white";
+    "press absolute top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-ink shadow-sm backdrop-blur-sm hover:bg-white";
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-3 md:max-w-none">
@@ -49,7 +49,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
             <button type="button" onClick={() => select(activeIndex + 1)} aria-label="Next photo" className={cn(arrowClass, "right-3")}>
               <ChevronRight className="h-5 w-5" />
             </button>
-            <span className="tabular absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-brand-purple shadow-sm backdrop-blur-sm">
+            <span className="tabular absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-brand-ink shadow-sm backdrop-blur-sm">
               {activeIndex + 1} / {displayImages.length}
             </span>
           </>
@@ -67,7 +67,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
               aria-pressed={activeIndex === idx}
               className={cn(
                 "press relative aspect-square w-16 shrink-0 overflow-hidden rounded-lg bg-white ring-offset-2 ring-offset-background",
-                activeIndex === idx ? "ring-2 ring-brand-purple" : "opacity-70 ring-1 ring-border hover:opacity-100"
+                activeIndex === idx ? "ring-2 ring-brand-ink" : "opacity-70 ring-1 ring-border hover:opacity-100"
               )}
             >
               <Image src={image.url} alt="" fill sizes="64px" className="object-cover" />

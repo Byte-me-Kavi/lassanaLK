@@ -66,7 +66,7 @@ export function OrderStatusUpdater({ orderId, currentStatus }: { orderId: string
       <Button 
         onClick={handleUpdate} 
         disabled={isUpdating || status === currentStatus}
-        className="w-full bg-brand-purple hover:bg-brand-purple-deep"
+        className="w-full bg-brand-ink hover:bg-brand-ink-deep"
       >
         <Check className="h-4 w-4 mr-2" />
         {isUpdating ? "Updating..." : "Update Status"}

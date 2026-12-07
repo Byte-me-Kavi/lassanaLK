@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { HomeSplash } from "@/components/home/home-splash";
-import { NameHero } from "@/components/home/name-hero";
+import { HomeHero } from "@/components/home/home-hero";
 import { ActiveFilters, MobileFilterButton, ProductFilters } from "@/components/product/product-filters";
 import { ProductSort } from "@/components/product/product-sort";
 import { ProductCard } from "@/components/product/product-card";
@@ -10,13 +9,23 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { Product } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: { absolute: "Lassana LK | Personalized Name Pendants & Jewelry in Sri Lanka" },
+  title: { absolute: "Kandyan Arts | Pendants, Medals, Necklaces & Wall Art in Sri Lanka" },
   description:
-    "Shop personalized name pendants, custom jewelry and laser-cut 2D metal signs from Lassana LK. Made to order in 3–7 business days and delivered anywhere in Sri Lanka with cash on delivery.",
+    "Shop pendants, medals, necklaces and laser-cut metal wall art from Kandyan Arts. Made to order in 3–7 business days and delivered anywhere in Sri Lanka with cash on delivery.",
   alternates: { canonical: "/" },
 };
 
 export const revalidate = 3600;
+
+/** Fisher–Yates shuffle (returns a new array). */
+function shuffle<T>(items: T[]): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
 
 export default async function HomePage(props: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -66,7 +75,7 @@ export default async function HomePage(props: {
   const [{ data: rawProducts }, { data: materialsData }, { data: categoriesData }] = await Promise.all([
     query,
     supabase.from("materials").select("id, name, slug").order("name"),
-    supabase.from("categories").select("id, name, slug, sort_order").eq("is_active", true).order("sort_order", { ascending: true })
+    supabase.from("categories").select("id, name, slug, sort_order, image_url").eq("is_active", true).order("sort_order", { ascending: true })
   ]);
 
   const materials = materialsData || [];
@@ -103,7 +112,10 @@ export default async function HomePage(props: {
       : 0,
   } as Product));
 
-  let products = parsedProducts;
+  // Default view shows the collection in a fresh random order on every visit;
+  // an explicit sort (newest, price) keeps the database order.
+  const explicitSort = sortParam === "newest" || sortParam === "price-asc" || sortParam === "price-desc";
+  let products = explicitSort ? parsedProducts : shuffle(parsedProducts);
 
   // Re-keying the grid replays its stagger, so a filter change visibly lands
   const gridKey = [categoryParam, materialParam, sortParam, personalizedOnly].join("|");
@@ -111,14 +123,13 @@ export default async function HomePage(props: {
 
   return (
     <div className="min-h-screen pb-24">
-      <HomeSplash />
-      <NameHero />
+      <HomeHero />
 
-      <section id="shop" className="container-main scroll-mt-24 pt-14 md:pt-20" aria-labelledby="shop-heading">
+      <section id="shop" className="container-main scroll-mt-24 pt-16 md:pt-24" aria-labelledby="shop-heading">
         {/* Section heading + toolbar */}
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 id="shop-heading">The collection</h2>
+            <h2 id="shop-heading">Shop all</h2>
             <p className="mt-2 text-muted-foreground" aria-live="polite">
               {products.length === 1 ? "1 piece" : `${products.length} pieces`}
               {hasFilters ? " match your filters" : ", ready to order"}
@@ -161,14 +172,14 @@ export default async function HomePage(props: {
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-brand-purple/20 bg-white px-6 py-20 text-center">
+              <div className="rounded-xl border border-dashed border-brand-ink/20 bg-white px-6 py-20 text-center">
                 <h3>No pieces match these filters</h3>
                 <p className="mx-auto mt-2 max-w-sm text-muted-foreground">
                   Try removing a category or material to see more of the collection.
                 </p>
                 <Link
                   href="/#shop"
-                  className="press mt-6 inline-flex h-11 items-center rounded-full bg-brand-purple px-6 text-sm font-semibold text-white hover:bg-brand-purple-light"
+                  className="press mt-6 inline-flex h-11 items-center rounded-full bg-brand-ink px-6 text-sm font-semibold text-white hover:bg-brand-ink-soft"
                 >
                   Clear filters
                 </Link>

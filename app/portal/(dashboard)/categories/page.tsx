@@ -37,13 +37,13 @@ export default async function AdminCategoriesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-heading font-bold text-brand-purple">Categories</h1>
+          <h1 className="text-3xl font-heading font-bold text-brand-ink">Categories</h1>
           <p className="text-muted-foreground mt-1">Manage product categories for your store.</p>
         </div>
         
         <CategoryDialog 
           trigger={
-            <Button className="bg-brand-purple hover:bg-brand-purple-deep">
+            <Button className="bg-brand-ink hover:bg-brand-ink-deep">
               <Plus className="mr-2 h-4 w-4" />
               Add Category
             </Button>
@@ -55,7 +55,7 @@ export default async function AdminCategoriesPage() {
         <div className="p-4 border-b border-border/40 flex items-center gap-4">
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search categories..." className="pl-9 bg-brand-cream/30" />
+            <Input placeholder="Search categories..." className="pl-9 bg-brand-sand/30" />
           </div>
         </div>
         

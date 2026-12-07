@@ -5,16 +5,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /* =============================================================
-   Lassana LK — Design System
-   
-   MODULAR COLOR SYSTEM:
-   To change the entire brand, edit ONLY the :root variables below.
-   All components reference these variables through Tailwind classes.
-   
-   Color Distribution:
-   • 60%+ Ivory/White backgrounds
-   • 20-30% Deep Purple accents  
-   • 5-10% Gold highlights
+   Kandyan Arts — Design System
+
+   To rebrand, edit ONLY the :root variables below.
+   • White backgrounds
+   • Deep forest green for type, buttons and dark surfaces
+   • Gold for accents and highlights, used sparingly
    ============================================================= */
 
 @theme inline {
@@ -71,82 +67,78 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* ─── Lassana LK Brand Colors ───
-     Use these with Tailwind: bg-brand-purple, text-brand-gold, etc.
-     Change these to rebrand the entire site. */
-  --color-brand-purple: var(--brand-purple);
-  --color-brand-purple-deep: var(--brand-purple-deep);
-  --color-brand-purple-light: var(--brand-purple-light);
-  --color-brand-gold: var(--brand-gold);
-  --color-brand-gold-soft: var(--brand-gold-soft);
-  --color-brand-gold-light: var(--brand-gold-light);
+  /* ─── Brand colors: bg-brand-ink, text-brand-accent, … ─── */
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ink-deep: var(--brand-ink-deep);
+  --color-brand-ink-soft: var(--brand-ink-soft);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-deep: var(--brand-accent-deep);
+  --color-brand-accent-soft: var(--brand-accent-soft);
+  --color-brand-accent-light: var(--brand-accent-light);
   --color-brand-ivory: var(--brand-ivory);
-  --color-brand-cream: var(--brand-cream);
-  --color-brand-pearl: var(--brand-pearl);
-  --color-brand-gold-deep: var(--brand-gold-deep);
+  --color-brand-sand: var(--brand-sand);
+  --color-brand-paper: var(--brand-paper);
 }
 
 :root {
-  /* ─── Brand palette (taken from the logo) ─────────────────────────────── */
-  --brand-purple: #30014F;       /* Amethyst ink — logo wordmark */
-  --brand-purple-deep: #200030;  /* Night plum — dark surfaces */
-  --brand-purple-light: #501070;
-  --brand-gold: #B57F39;         /* Gilt — logo pendant */
-  --brand-gold-deep: #8A5A1F;    /* Gilt for small text on light (AA contrast) */
-  --brand-gold-soft: #D49A4C;
-  --brand-gold-light: #EBB668;   /* Gold on dark surfaces */
+  /* ─── Brand palette ───────────────────────────────────── */
+  --brand-ink: #0F3B2C;          /* Forest green — headings, primary buttons */
+  --brand-ink-deep: #0A2A1F;     /* Darkest green — header bar, footer, hero */
+  --brand-ink-soft: #175440;     /* Primary hover */
+  --brand-accent: #B8893A;       /* Gold */
+  --brand-accent-deep: #8A6420;  /* Gold for small text on white (AA) */
+  --brand-accent-soft: #D2AE63;
+  --brand-accent-light: #E2C47F; /* Gold on dark green */
   --brand-ivory: #FFFFFF;
-  --brand-cream: #EAE0F2;        /* Lilac mist — soft surfaces */
-  --brand-pearl: #FBF9FC;        /* Page background, a breath of amethyst */
+  --brand-sand: #F4F1E8;         /* Soft cream surfaces, hovers */
+  --brand-paper: #FFFFFF;        /* Page background */
 
   /* ─── Semantic colors ─────────────────────────────────── */
-  --background: #FBF9FC;
-  --foreground: #22172B;
+  --background: #FFFFFF;
+  --foreground: #152620;
   --card: #FFFFFF;
-  --card-foreground: #22172B;
+  --card-foreground: #152620;
   --popover: #FFFFFF;
-  --popover-foreground: #22172B;
+  --popover-foreground: #152620;
 
-  --primary: #30014F;
+  --primary: #0F3B2C;
   --primary-foreground: #FFFFFF;
 
-  --secondary: #EAE0F2;
-  --secondary-foreground: #30014F;
+  --secondary: #F4F1E8;
+  --secondary-foreground: #0F3B2C;
 
-  --muted: #F3EEF6;
-  --muted-foreground: #5E5367;   /* ~7:1 on pearl — comfortable to read */
+  --muted: #F5F5F0;
+  --muted-foreground: #56645D;
 
-  /* Accent drives menu/select hover states — keep it soft lilac */
-  --accent: #F1EAF6;
-  --accent-foreground: #30014F;
+  --accent: #F3F5F1;
+  --accent-foreground: #0F3B2C;
 
   --destructive: #C62828;
 
-  --border: #E7DFEC;
-  --input: #DCD1E3;
-  --ring: #30014F;
+  --border: #E5E8E3;
+  --input: #D6DBD5;
+  --ring: #0F3B2C;
 
-  --chart-1: #30014F;
-  --chart-2: #501070;
-  --chart-3: #B57F39;
-  --chart-4: #D49A4C;
-  --chart-5: #8C7F95;
+  --chart-1: #0F3B2C;
+  --chart-2: #B8893A;
+  --chart-3: #4F7A68;
+  --chart-4: #D2AE63;
+  --chart-5: #A9B8B0;
 
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 
   --sidebar: #FFFFFF;
-  --sidebar-foreground: #22172B;
-  --sidebar-primary: #30014F;
+  --sidebar-foreground: #152620;
+  --sidebar-primary: #0F3B2C;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F3EEF6;
-  --sidebar-accent-foreground: #30014F;
-  --sidebar-border: #E7DFEC;
-  --sidebar-ring: #30014F;
+  --sidebar-accent: #F3F5F1;
+  --sidebar-accent-foreground: #0F3B2C;
+  --sidebar-border: #E5E8E3;
+  --sidebar-ring: #0F3B2C;
 
-  /* ─── Fonts ───────────────────────────────────────────
-     One clean sans for everything; Bodoni (font-display) is kept
-     only for the "Lassana LK" wordmark. */
-  --font-heading: var(--font-sans);
+  /* ─── Fonts: one clean sans for everything ─── */
+  --font-heading: var(--font-heading-face), var(--font-sans);
+  --font-display: var(--font-heading-face), var(--font-sans);
 
   /* ─── Motion ────────────────────────────────────────── */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -165,7 +157,7 @@
   );
 }
 
-/* No dark mode — this is a light-theme jewelry site */
+/* No dark mode — light theme only */
 
 @layer base {
   * {
@@ -185,15 +177,16 @@
     scroll-behavior: smooth;
   }
 
-  /* ─── Typography scale (Hanken Grotesk, 1.25 ratio) ─── */
+  /* ─── Typography scale (Inter Tight / Inter) ─── */
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    color: var(--brand-purple);
+    color: var(--brand-ink);
     text-wrap: balance;
+    font-weight: 600;
   }
   h1 {
     @apply text-4xl md:text-5xl lg:text-6xl font-semibold;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     line-height: 1.05;
   }
   h2 {
@@ -218,10 +211,10 @@
 /* ─── Custom Utility Classes ─────────────────────────────── */
 @layer utilities {
   .text-gold {
-    color: var(--brand-gold-deep);
+    color: var(--brand-accent-deep);
   }
   .text-gold-soft {
-    color: var(--brand-gold-soft);
+    color: var(--brand-accent-soft);
   }
   .tabular {
     font-variant-numeric: tabular-nums;
@@ -248,14 +241,14 @@
     transform: scale(0.97);
   }
 
-  /* Kept for older markup; quieter than before */
+  /* Subtle lift on hover */
   .card-hover {
     transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .card-hover:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px -16px rgb(48 1 79 / 0.25);
+      box-shadow: 0 12px 32px -16px rgb(28 25 23 / 0.25);
     }
   }
 
@@ -273,12 +266,12 @@
 
   .underline-gold {
     text-decoration: underline;
-    text-decoration-color: var(--brand-gold-soft);
+    text-decoration-color: var(--brand-accent-soft);
     text-underline-offset: 4px;
     text-decoration-thickness: 2px;
   }
 
-  /* Nav link with a gold rule that grows from the center */
+  /* Nav link with an accent rule that grows from the center */
   .link-rule {
     position: relative;
   }
@@ -290,7 +283,7 @@
     bottom: 0.3rem;
     height: 2px;
     border-radius: 2px;
-    background: var(--brand-gold);
+    background: var(--brand-accent);
     transform: scaleX(0);
     transition: transform 220ms var(--ease-out);
   }
@@ -374,11 +367,6 @@
   animation: rise-in 520ms var(--ease-out) both;
 }
 
-/* Splash: hidden on repeat visits in the same session (set by an inline script) */
-html[data-splash="seen"] .home-splash {
-  display: none;
-}
-
 /* Chain halves reveal from the outer edge toward the name */
 @keyframes chain-reveal-left {
   from { clip-path: inset(-12px 100% -12px -12px); }
@@ -393,9 +381,6 @@ html[data-splash="seen"] .home-splash {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .home-splash {
-    display: none;
   }
   *,
   *::before,
@@ -413,18 +398,18 @@ html[data-splash="seen"] .home-splash {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--brand-cream);
+  background: var(--brand-sand);
 }
 ::-webkit-scrollbar-thumb {
-  background: #CDB6DD;
+  background: #C9D3CC;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B388D6;
+  background: #8FA399;
 }
 
 /* ─── Selection Styling ──────────────────────────────────── */
 ::selection {
-  background-color: var(--brand-purple);
+  background-color: var(--brand-ink);
   color: white;
 }

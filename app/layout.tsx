@@ -1,24 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { SEO_COPY, SITE_URL } from "@/lib/seo";
-import { Bodoni_Moda, Hanken_Grotesk, Great_Vibes, Geist_Mono } from "next/font/google";
+import { Inter, Inter_Tight, Great_Vibes, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-// Display font — high-contrast serif that echoes the Lassana wordmark
-const bodoni = Bodoni_Moda({
-  variable: "--font-display",
-  subsets: ["latin"],
-  axes: ["opsz"],
-  display: "swap",
-});
-
-// Body font — open, highly readable grotesque
-const hanken = Hanken_Grotesk({
+// Body font — clean, highly readable
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-// Script font — only used to preview engraved names in gold
+// Heading font — tighter cut of the same family for a crisp, modern look
+const interTight = Inter_Tight({
+  variable: "--font-heading-face",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Script font — only used to preview engraved names on pendants
 const greatVibes = Great_Vibes({
   variable: "--font-script",
   subsets: ["latin"],
@@ -37,21 +36,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SEO_COPY.defaultTitle,
-    template: "%s | Lassana LK",
+    template: "%s | Kandyan Arts",
   },
   description: SEO_COPY.description,
-  applicationName: "Lassana LK",
+  applicationName: "Kandyan Arts",
   keywords: SEO_COPY.keywords,
-  authors: [{ name: "Lassana LK" }],
-  creator: "Lassana LK",
-  publisher: "Lassana LK",
+  authors: [{ name: "Kandyan Arts" }],
+  creator: "Kandyan Arts",
+  publisher: "Kandyan Arts",
   category: "shopping",
   alternates: { canonical: "/" },
   formatDetection: { telephone: false },
   openGraph: {
     type: "website",
     locale: "en_LK",
-    siteName: "Lassana LK",
+    siteName: "Kandyan Arts",
     url: "/",
     title: SEO_COPY.defaultTitle,
     description: SEO_COPY.description,
@@ -74,7 +73,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#200030",
+  themeColor: "#0A2A1F",
   width: "device-width",
   initialScale: 1,
 };
@@ -85,17 +84,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-LK"
-      className={`${bodoni.variable} ${hanken.variable} ${greatVibes.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${interTight.variable} ${greatVibes.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        {/* Hide the home intro before first paint if it already played this session */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("llk-splash-seen")==="1")document.documentElement.dataset.splash="seen"}catch(e){}`,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <Toaster />

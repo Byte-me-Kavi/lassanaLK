@@ -20,7 +20,7 @@ const renderStars = (rating: number) => {
   return (
     <div className="flex">
       {[1, 2, 3, 4, 5].map((star) => (
-        <Star key={star} className={`h-4 w-4 ${star <= rating ? "text-brand-gold fill-brand-gold" : "text-gray-300"}`} />
+        <Star key={star} className={`h-4 w-4 ${star <= rating ? "text-brand-accent fill-brand-accent" : "text-gray-300"}`} />
       ))}
     </div>
   );
@@ -48,7 +48,7 @@ export default async function AdminReviewsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between items-start gap-4">
         <div>
-          <h1 className="text-3xl font-heading font-bold text-brand-purple">Reviews</h1>
+          <h1 className="text-3xl font-heading font-bold text-brand-ink">Reviews</h1>
           <p className="text-muted-foreground mt-1">Moderate customer reviews before they appear on the store.</p>
         </div>
       </div>
@@ -57,10 +57,10 @@ export default async function AdminReviewsPage() {
         <div className="p-4 border-b border-border/40 flex items-center gap-4">
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search reviews..." className="pl-9 bg-brand-cream/30" />
+            <Input placeholder="Search reviews..." className="pl-9 bg-brand-sand/30" />
           </div>
           <div className="hidden sm:flex gap-2 overflow-x-auto">
-            <Button variant="outline" size="sm" className="bg-brand-cream/30">All</Button>
+            <Button variant="outline" size="sm" className="bg-brand-sand/30">All</Button>
             <Button variant="ghost" size="sm" className="text-muted-foreground">Pending</Button>
             <Button variant="ghost" size="sm" className="text-muted-foreground">Approved</Button>
             <Button variant="ghost" size="sm" className="text-muted-foreground">Featured</Button>
@@ -94,7 +94,7 @@ export default async function AdminReviewsPage() {
                     variant={review.status === "Pending" ? "secondary" : "default"} 
                     className={
                       review.status === "Pending" ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-100" :
-                      review.status === "Featured" ? "bg-brand-gold text-white hover:bg-brand-gold" : 
+                      review.status === "Featured" ? "bg-brand-accent text-white hover:bg-brand-accent" : 
                       "bg-green-100 text-green-700 hover:bg-green-100"
                     }
                   >

@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
     ],
     // Prefer modern formats
     formats: ["image/avif", "image/webp"],
+    // 90 is used for the home hero photo so it stays crisp
+    qualities: [75, 90],
   },
 
   // Security headers

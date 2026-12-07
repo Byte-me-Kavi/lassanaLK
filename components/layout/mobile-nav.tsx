@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Heart, Truck, CircleHelp } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
@@ -9,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/constants";
 import { generalInquiryLink } from "@/lib/whatsapp";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Logo } from "@/components/brand/logo";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -33,25 +33,16 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <SheetTitle className="sr-only">Menu</SheetTitle>
 
         <div className="flex items-center gap-3 border-b border-border px-5 py-4">
-          <Link href="/" onClick={onClose} aria-label="Lassana LK home" className="flex items-center gap-3">
-            <Image
-              src="/logo/only logo.png"
-              alt=""
-              width={28}
-              height={48}
-              className="h-11 w-auto"
-              style={{ width: "auto" }}
-            />
-            <span className="font-display text-2xl text-brand-purple">
-              Lassana <span className="text-brand-gold">LK</span>
-            </span>
+          <Link href="/" onClick={onClose} aria-label="Kandyan Arts home" className="flex items-center gap-3">
+            <Logo className="text-lg" markClassName="h-10 w-10" />
           </Link>
         </div>
 
         <nav className="px-3 py-5" aria-label="Mobile navigation">
           <ul>
             {NAV_LINKS.map((link, i) => {
-              const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+              // Section links (with a hash or query) are never "current"; pages are
+                const active = !/[#?]/.test(link.href) && pathname.startsWith(link.href);
               return (
                 <li
                   key={link.href}
@@ -63,11 +54,11 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "flex items-center justify-between rounded-xl px-3 py-3 font-heading font-semibold text-[22px] leading-tight transition-colors",
-                      active ? "text-brand-purple" : "text-foreground/80 hover:bg-brand-cream/50 hover:text-brand-purple"
+                      active ? "text-brand-ink" : "text-foreground/80 hover:bg-brand-sand/50 hover:text-brand-ink"
                     )}
                   >
                     {link.label}
-                    {active && <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" aria-hidden />}
+                    {active && <span className="h-1.5 w-1.5 rounded-full bg-brand-accent" aria-hidden />}
                   </Link>
                 </li>
               );
@@ -83,9 +74,9 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
               <Link
                 href={href}
                 onClick={onClose}
-                className="flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] text-foreground/80 transition-colors hover:bg-brand-cream/50 hover:text-brand-purple"
+                className="flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] text-foreground/80 transition-colors hover:bg-brand-sand/50 hover:text-brand-ink"
               >
-                <Icon className="h-[18px] w-[18px] text-brand-gold-deep" />
+                <Icon className="h-[18px] w-[18px] text-brand-accent-deep" />
                 {label}
               </Link>
             </li>

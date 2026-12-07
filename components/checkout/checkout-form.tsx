@@ -231,7 +231,7 @@ export function CheckoutForm() {
                   {filteredCities.map(c => (
                     <li 
                       key={c} 
-                      className="px-4 py-3 hover:bg-brand-cream cursor-pointer text-sm text-foreground active:bg-brand-cream/80"
+                      className="px-4 py-3 hover:bg-brand-sand cursor-pointer text-sm text-foreground active:bg-brand-sand/80"
                       onClick={() => {
                         setValue("city", c, { shouldValidate: true });
                         setShowCitySuggestions(false);
@@ -265,13 +265,13 @@ export function CheckoutForm() {
       </div>
 
       {/* COD Confirmation */}
-      <div className="rounded-2xl border-2 border-brand-purple/10 bg-white p-6 space-y-4 mt-8 shadow-sm">
+      <div className="rounded-2xl border-2 border-brand-ink/10 bg-white p-6 space-y-4 mt-8 shadow-sm">
         <div className="flex items-start space-x-3">
           <Checkbox 
             id="codConfirmed" 
             checked={codConfirmed} 
             onCheckedChange={(checked) => setValue("codConfirmed", checked === true ? true : undefined as any, { shouldValidate: true })}
-            className="mt-1 h-5 w-5 rounded-md border-2 border-brand-purple/40 data-[state=checked]:bg-brand-purple data-[state=checked]:border-brand-purple"
+            className="mt-1 h-5 w-5 rounded-md border-2 border-brand-ink/40 data-[state=checked]:bg-brand-ink data-[state=checked]:border-brand-ink"
           />
           <div className="space-y-1.5 leading-none">
             <Label 
@@ -293,7 +293,7 @@ export function CheckoutForm() {
           type="submit" 
           size="lg" 
           disabled={isSubmitting || items.length === 0}
-          className="press h-14 w-full rounded-full bg-brand-purple text-base font-semibold shadow-[0_14px_30px_-14px_rgba(48,1,79,0.7)] hover:bg-brand-purple-light"
+          className="press h-14 w-full rounded-full bg-brand-ink text-base font-semibold shadow-[0_14px_30px_-14px_rgba(10,42,31,0.7)] hover:bg-brand-ink-soft"
         >
           {isSubmitting ? "Placing your order…" : "Place order, pay on delivery"}
           {!isSubmitting && <Truck className="ml-2 h-5 w-5" />}

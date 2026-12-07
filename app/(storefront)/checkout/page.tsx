@@ -5,7 +5,7 @@ import { ShieldCheck, Truck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Complete your Lassana LK order and pay cash on delivery.",
+  description: "Complete your Kandyan Arts order and pay cash on delivery.",
   robots: { index: false, follow: false },
 };
 
@@ -18,7 +18,7 @@ export default function CheckoutPage() {
           {/* Main Form Area (Left) */}
           <div className="w-full lg:w-[55%] order-2 lg:order-1 pt-4 lg:pt-8">
             <div className="mb-10">
-              <h1 className="text-3xl md:text-4xl font-heading font-semibold text-brand-purple mb-3">
+              <h1 className="text-3xl md:text-4xl font-heading font-semibold text-brand-ink mb-3">
                 Checkout
               </h1>
               <p className="text-muted-foreground flex items-center gap-2">
@@ -31,10 +31,10 @@ export default function CheckoutPage() {
           </div>
 
           {/* Order Summary Sidebar (Right) */}
-          <aside className="w-full lg:w-[45%] shrink-0 order-1 lg:order-2 lg:sticky lg:top-24 bg-white/50 backdrop-blur-md p-6 lg:p-10 rounded-3xl border border-brand-purple/10 shadow-sm mt-8 lg:mt-0">
+          <aside className="w-full lg:w-[45%] shrink-0 order-1 lg:order-2 lg:sticky lg:top-24 bg-white/50 backdrop-blur-md p-6 lg:p-10 rounded-3xl border border-brand-ink/10 shadow-sm mt-8 lg:mt-0">
             <OrderSummary />
             
-            <div className="mt-8 flex items-start gap-4 p-5 rounded-2xl bg-brand-cream/30 text-brand-purple border border-brand-purple/10">
+            <div className="mt-8 flex items-start gap-4 p-5 rounded-2xl bg-brand-sand/30 text-brand-ink border border-brand-ink/10">
               <Truck className="h-6 w-6 shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-semibold text-sm mb-1">Islandwide Delivery</h4>

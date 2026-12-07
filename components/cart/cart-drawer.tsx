@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ShoppingBag, Truck } from "lucide-react";
+import { LogoMark } from "@/components/brand/logo";
 import { formatPrice } from "@/lib/utils";
 import { quoteDelivery } from "@/lib/delivery";
 import { useCartStore } from "@/stores/cart-store";
@@ -38,7 +39,7 @@ export function CartDrawer() {
       <SheetContent side="right" className="gap-0 bg-white p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-105">
         {/* Header */}
         <div className="flex items-baseline gap-3 border-b border-border px-6 pb-4 pt-5 pr-14">
-          <SheetTitle className="font-heading text-2xl font-semibold text-brand-purple">Your cart</SheetTitle>
+          <SheetTitle className="font-heading text-2xl font-semibold text-brand-ink">Your cart</SheetTitle>
           {!isEmpty && (
             <span className="text-sm text-muted-foreground">
               {itemCount} {itemCount === 1 ? "item" : "items"}
@@ -48,17 +49,15 @@ export function CartDrawer() {
 
         {isEmpty ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-            <div className="relative mb-6 h-28 w-16 opacity-90">
-              <Image src="/logo/only logo.png" alt="" fill sizes="64px" className="object-contain" />
-            </div>
-            <p className="font-heading font-semibold text-2xl text-brand-purple">Your cart is empty</p>
+            <LogoMark className="mb-6 h-16 w-16" />
+            <p className="font-heading font-semibold text-2xl text-brand-ink">Your cart is empty</p>
             <p className="mt-2 max-w-xs text-[15px] text-muted-foreground">
-              Find a piece you love, or design one with a name that matters to you.
+              Find a pendant, medal, necklace or piece of wall art you love.
             </p>
             <Link
               href="/#shop"
               onClick={closeCart}
-              className="press mt-7 inline-flex h-12 items-center rounded-full bg-brand-purple px-7 text-[15px] font-semibold text-white hover:bg-brand-purple-light"
+              className="press mt-7 inline-flex h-12 items-center rounded-full bg-brand-ink px-7 text-[15px] font-semibold text-white hover:bg-brand-ink-soft"
             >
               Browse the collection
             </Link>
@@ -76,13 +75,13 @@ export function CartDrawer() {
                     <Link
                       href={`/products/${item.productSlug}`}
                       onClick={closeCart}
-                      className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-brand-cream/50"
+                      className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-brand-sand/50"
                     >
                       {item.imageUrl ? (
                         <Image src={item.imageUrl} alt={item.productName} fill className="object-cover" sizes="80px" />
                       ) : (
                         <div className="flex h-full items-center justify-center">
-                          <ShoppingBag className="h-6 w-6 text-brand-purple/25" />
+                          <ShoppingBag className="h-6 w-6 text-brand-ink/25" />
                         </div>
                       )}
                     </Link>
@@ -91,12 +90,12 @@ export function CartDrawer() {
                       <div className="flex items-start justify-between gap-3">
                         <Link
                           href={`/products/${item.productSlug}`}
-                          className="text-[15px] font-semibold leading-snug text-foreground transition-colors line-clamp-2 hover:text-brand-purple"
+                          className="text-[15px] font-semibold leading-snug text-foreground transition-colors line-clamp-2 hover:text-brand-ink"
                           onClick={closeCart}
                         >
                           {item.productName}
                         </Link>
-                        <p className="tabular shrink-0 text-[15px] font-semibold text-brand-purple">
+                        <p className="tabular shrink-0 text-[15px] font-semibold text-brand-ink">
                           {formatPrice(item.price * item.quantity, false)}
                         </p>
                       </div>
@@ -134,16 +133,16 @@ export function CartDrawer() {
             </ScrollArea>
 
             {/* Footer */}
-            <div className="space-y-4 border-t border-border bg-brand-pearl px-6 pb-6 pt-5">
+            <div className="space-y-4 border-t border-border bg-brand-paper px-6 pb-6 pt-5">
               <div className="flex items-baseline justify-between">
                 <span className="text-[15px] text-muted-foreground">Subtotal</span>
-                <span className="tabular font-heading font-semibold text-2xl text-brand-purple">{formatPrice(subtotal, false)}</span>
+                <span className="tabular font-heading font-semibold text-2xl text-brand-ink">{formatPrice(subtotal, false)}</span>
               </div>
               {delivery.isFree ? (
-                <div className="flex items-start gap-3 rounded-xl border border-brand-gold/40 bg-brand-gold/15 px-3.5 py-3">
-                  <Truck className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-deep" />
+                <div className="flex items-start gap-3 rounded-xl border border-brand-accent/40 bg-brand-accent/15 px-3.5 py-3">
+                  <Truck className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent-deep" />
                   <p className="text-[13px] leading-snug">
-                    <span className="block text-sm font-semibold text-brand-gold-deep">
+                    <span className="block text-sm font-semibold text-brand-accent-deep">
                       Free delivery <span className="font-normal text-muted-foreground line-through">{formatPrice(delivery.regularFee, false)}</span>
                     </span>
                     <span className="text-foreground/75">
@@ -159,14 +158,14 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={closeCart}
-                className="press flex h-13 w-full items-center justify-center rounded-full bg-brand-purple text-base font-semibold text-white shadow-[0_12px_30px_-12px_rgba(48,1,79,0.6)] hover:bg-brand-purple-light"
+                className="press flex h-13 w-full items-center justify-center rounded-full bg-brand-ink text-base font-semibold text-white shadow-[0_12px_30px_-12px_rgba(10,42,31,0.6)] hover:bg-brand-ink-soft"
               >
                 Go to checkout
               </Link>
               <button
                 type="button"
                 onClick={closeCart}
-                className="w-full py-1 text-center text-sm font-medium text-muted-foreground transition-colors hover:text-brand-purple"
+                className="w-full py-1 text-center text-sm font-medium text-muted-foreground transition-colors hover:text-brand-ink"
               >
                 Keep shopping
               </button>

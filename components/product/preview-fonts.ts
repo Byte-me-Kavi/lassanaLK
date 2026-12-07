@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Fonts for the live personalisation previews
+// Kandyan Arts — Fonts for the live personalisation previews
 // =============================================================
 //
 // None are preloaded: each face downloads only when a preview on the page uses it.

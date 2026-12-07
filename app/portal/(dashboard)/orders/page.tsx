@@ -50,7 +50,7 @@ export default async function AdminOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-heading font-bold text-brand-purple">Orders</h1>
+          <h1 className="text-3xl font-heading font-bold text-brand-ink">Orders</h1>
           <p className="text-muted-foreground mt-1">Manage Cash on Delivery orders and track fulfillment.</p>
         </div>
       </div>
@@ -59,10 +59,10 @@ export default async function AdminOrdersPage() {
         <div className="p-4 border-b border-border/40 flex items-center gap-4">
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search by order number or phone..." className="pl-9 bg-brand-cream/30" />
+            <Input placeholder="Search by order number or phone..." className="pl-9 bg-brand-sand/30" />
           </div>
           <div className="hidden sm:flex gap-2 overflow-x-auto">
-            <Button variant="outline" size="sm" className="bg-brand-cream/30">All</Button>
+            <Button variant="outline" size="sm" className="bg-brand-sand/30">All</Button>
             <Button variant="ghost" size="sm" className="text-muted-foreground">Pending</Button>
             <Button variant="ghost" size="sm" className="text-muted-foreground">Confirmed</Button>
           </div>
@@ -83,7 +83,7 @@ export default async function AdminOrdersPage() {
             {orders.map((order) => (
               <TableRow key={order.id}>
                 <TableCell>
-                  <span className="font-medium text-brand-purple">{order.order_number}</span>
+                  <span className="font-medium text-brand-ink">{order.order_number}</span>
                 </TableCell>
                 <TableCell className="text-muted-foreground text-sm">{order.date}</TableCell>
                 <TableCell>
@@ -100,7 +100,7 @@ export default async function AdminOrdersPage() {
                       <MessageCircle className="h-4 w-4" />
                     </Button>
                     <Link href={`/portal/orders/${order.id}`}>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-brand-purple">
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-brand-ink">
                         <Eye className="h-4 w-4" />
                       </Button>
                     </Link>

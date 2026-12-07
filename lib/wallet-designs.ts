@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Personalised wallet styles for the live preview
+// Kandyan Arts — Personalised wallet styles for the live preview
 // =============================================================
 //
 // Keyed by product slug. The renderer (components/product/wallet-preview.tsx)

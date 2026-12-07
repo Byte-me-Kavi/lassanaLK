@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Wishlist Store (Zustand + localStorage persistence)
+// Kandyan Arts — Wishlist Store (Zustand + localStorage persistence)
 // =============================================================
 
 import { create } from "zustand";

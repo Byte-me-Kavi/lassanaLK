@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Zod Validation Schemas: Checkout
+// Kandyan Arts — Zod Validation Schemas: Checkout
 // =============================================================
 
 import { z } from "zod";

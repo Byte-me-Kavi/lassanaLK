@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Supabase Middleware Helpers
+// Kandyan Arts — Supabase Middleware Helpers
 // =============================================================
 
 import { createServerClient } from "@supabase/ssr";

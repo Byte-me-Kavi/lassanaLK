@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Cloudflare R2 Client (Server-Side Only)
+// Kandyan Arts — Cloudflare R2 Client (Server-Side Only)
 // =============================================================
 
 import {

@@ -26,7 +26,7 @@ interface ProductCustomizerProps {
 const ENGRAVING_FIELD = /name|text|engrav|word|initial/i;
 
 const fieldClass =
-  "h-12 rounded-xl border-input bg-white px-4 text-base focus-visible:border-brand-purple focus-visible:ring-3 focus-visible:ring-brand-purple/15";
+  "h-12 rounded-xl border-input bg-white px-4 text-base focus-visible:border-brand-ink focus-visible:ring-3 focus-visible:ring-brand-ink/15";
 
 export function ProductCustomizer({ fields, onChange, showNamePreview = false, pendantDesign = null, walletDesign = null }: ProductCustomizerProps) {
   const [values, setValues] = useState<Record<string, string>>({});
@@ -47,7 +47,7 @@ export function ProductCustomizer({ fields, onChange, showNamePreview = false, p
   const showDesignPreview = hasStyledPreview && engravedNames.some((v) => v.trim());
 
   return (
-    <div className="rounded-2xl border border-brand-purple/12 bg-white p-5 md:p-6">
+    <div className="rounded-2xl border border-brand-ink/12 bg-white p-5 md:p-6">
       <h2 className="text-2xl">Personalize it</h2>
       <p className="mt-1 text-[15px] text-muted-foreground">
         Fields marked <span className="text-destructive">*</span> are needed before you can add this to your cart.
@@ -83,7 +83,7 @@ export function ProductCustomizer({ fields, onChange, showNamePreview = false, p
                   value={value}
                   maxLength={field.max_length || undefined}
                   onChange={(e) => handleChange(field.field_name, e.target.value)}
-                  className="min-h-24 rounded-xl border-input bg-white px-4 py-3 text-base focus-visible:border-brand-purple focus-visible:ring-3 focus-visible:ring-brand-purple/15"
+                  className="min-h-24 rounded-xl border-input bg-white px-4 py-3 text-base focus-visible:border-brand-ink focus-visible:ring-3 focus-visible:ring-brand-ink/15"
                 />
               )}
 
@@ -109,7 +109,7 @@ export function ProductCustomizer({ fields, onChange, showNamePreview = false, p
               )}
 
               {showPreview && value.trim() && (
-                <div className="flex min-h-24 items-center justify-center overflow-hidden rounded-xl bg-brand-purple-deep px-4 py-4">
+                <div className="flex min-h-24 items-center justify-center overflow-hidden rounded-xl bg-brand-ink-deep px-4 py-4">
                   <span
                     className="gold-foil font-script whitespace-nowrap text-5xl leading-[1.2] md:text-6xl"
                     style={{ animation: "fade-blur-in 400ms var(--ease-out) both" }}

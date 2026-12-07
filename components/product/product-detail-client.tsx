@@ -104,9 +104,9 @@ export function ProductDetailClient({ product, customizationFields, reviews }: P
       <div className="container-main pb-12 pt-6">
         {/* Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center text-sm text-muted-foreground">
-          <Link href="/" className="transition-colors hover:text-brand-purple">Home</Link>
+          <Link href="/" className="transition-colors hover:text-brand-ink">Home</Link>
           <ChevronRight className="mx-1.5 h-4 w-4 shrink-0" />
-          <Link href="/#shop" className="transition-colors hover:text-brand-purple">Shop</Link>
+          <Link href="/#shop" className="transition-colors hover:text-brand-ink">Shop</Link>
           <ChevronRight className="mx-1.5 h-4 w-4 shrink-0" />
           <span className="truncate font-medium text-foreground" aria-current="page">{product.name}</span>
         </nav>
@@ -122,13 +122,13 @@ export function ProductDetailClient({ product, customizationFields, reviews }: P
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-wrap gap-2">
                 {product.is_best_seller && (
-                  <span className="rounded-full bg-brand-purple px-3 py-1 text-xs font-semibold text-brand-gold-light">Best seller</span>
+                  <span className="rounded-full bg-brand-ink px-3 py-1 text-xs font-semibold text-brand-accent-light">Best seller</span>
                 )}
                 {product.is_new && (
-                  <span className="rounded-full bg-brand-cream px-3 py-1 text-xs font-semibold text-brand-purple">New arrival</span>
+                  <span className="rounded-full bg-brand-sand px-3 py-1 text-xs font-semibold text-brand-ink">New arrival</span>
                 )}
                 {product.is_customizable && (
-                  <span className="rounded-full bg-brand-gold/15 px-3 py-1 text-xs font-semibold text-brand-gold-deep">Personalizable</span>
+                  <span className="rounded-full bg-brand-accent/15 px-3 py-1 text-xs font-semibold text-brand-accent-deep">Personalizable</span>
                 )}
                 {isOutOfStock && (
                   <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">Sold out</span>
@@ -148,8 +148,8 @@ export function ProductDetailClient({ product, customizationFields, reviews }: P
                 className={cn(
                   "press flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium",
                   isWishlisted
-                    ? "border-brand-purple/30 bg-brand-cream/60 text-brand-purple"
-                    : "border-border bg-white text-foreground/75 hover:border-brand-purple/30 hover:text-brand-purple"
+                    ? "border-brand-ink/30 bg-brand-sand/60 text-brand-ink"
+                    : "border-border bg-white text-foreground/75 hover:border-brand-ink/30 hover:text-brand-ink"
                 )}
               >
                 <Heart
@@ -166,12 +166,12 @@ export function ProductDetailClient({ product, customizationFields, reviews }: P
               {reviews.length > 0 ? (
                 <a href="#reviews" className="group inline-flex items-center gap-2">
                   <StarRating rating={averageRating} showValue />
-                  <span className="text-sm text-muted-foreground underline-offset-4 group-hover:text-brand-purple group-hover:underline">
+                  <span className="text-sm text-muted-foreground underline-offset-4 group-hover:text-brand-ink group-hover:underline">
                     {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
                   </span>
                 </a>
               ) : (
-                <a href="#reviews" className="text-sm text-muted-foreground underline-offset-4 hover:text-brand-purple hover:underline">
+                <a href="#reviews" className="text-sm text-muted-foreground underline-offset-4 hover:text-brand-ink hover:underline">
                   No reviews yet. Be the first.
                 </a>
               )}
@@ -213,7 +213,7 @@ export function ProductDetailClient({ product, customizationFields, reviews }: P
                 type="button"
                 onClick={handleAddToCart}
                 disabled={isOutOfStock || (!isValid && product.is_customizable) || isAdding}
-                className="press flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-purple text-base font-semibold text-white shadow-[0_14px_30px_-14px_rgba(48,1,79,0.7)] hover:bg-brand-purple-light disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
+                className="press flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-ink text-base font-semibold text-white shadow-[0_14px_30px_-14px_rgba(10,42,31,0.7)] hover:bg-brand-ink-soft disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
               >
                 {!isAdding && !isOutOfStock && <ShoppingBag className="h-5 w-5" />}
                 {isAdding ? "Adding…" : isOutOfStock ? "Sold out" : "Add to cart"}
@@ -239,14 +239,14 @@ export function ProductDetailClient({ product, customizationFields, reviews }: P
             {/* Delivery & payment */}
             <ul className="mt-6 divide-y divide-border rounded-2xl border border-border bg-white">
               <li className="flex items-start gap-3 px-4 py-3.5">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-deep" />
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent-deep" />
                 <p className="text-[15px] leading-snug">
                   <span className="font-semibold text-foreground">Made in 3–7 business days</span>
                   <span className="block text-sm text-muted-foreground">Each order is prepared for you after you place it.</span>
                 </p>
               </li>
               <li className="flex items-start gap-3 px-4 py-3.5">
-                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-deep" />
+                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent-deep" />
                 <p className="text-[15px] leading-snug">
                   <span className="font-semibold text-foreground">Delivered in 1–3 business days</span>
                   <span className="block text-sm text-muted-foreground">
@@ -255,7 +255,7 @@ export function ProductDetailClient({ product, customizationFields, reviews }: P
                 </p>
               </li>
               <li className="flex items-start gap-3 px-4 py-3.5">
-                <Banknote className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-deep" />
+                <Banknote className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent-deep" />
                 <p className="text-[15px] leading-snug">
                   <span className="font-semibold text-foreground">Pay cash on delivery</span>
                   <span className="block text-sm text-muted-foreground">No online payment needed.</span>
@@ -297,7 +297,7 @@ export function ProductDetailClient({ product, customizationFields, reviews }: P
               <div>
                 <h3 className="text-lg md:text-xl">Care</h3>
                 <p className="mt-3 flex items-start gap-3 text-[15px] leading-relaxed text-foreground/80">
-                  <Droplets className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-deep" />
+                  <Droplets className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent-deep" />
                   Keep it away from perfume, harsh chemicals and long contact with water so it keeps its shine.
                 </p>
               </div>

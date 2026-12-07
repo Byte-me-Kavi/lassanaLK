@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ADMIN_NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/brand/logo";
 
 const iconMap: Record<string, any> = {
   LayoutDashboard,
@@ -29,15 +30,15 @@ export function AdminHeader() {
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger 
             render={
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-brand-purple" />
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-brand-ink" />
             }
           >
             <Menu className="h-5 w-5" />
           </SheetTrigger>
-          <SheetContent side="left" className="w-64 p-0 bg-brand-cream/50">
+          <SheetContent side="left" className="w-64 p-0 bg-brand-sand/50">
             <div className="h-16 flex items-center px-6 border-b border-border/40 bg-white">
-              <Link href="/portal" className="font-heading text-xl font-bold text-brand-purple" onClick={() => setOpen(false)}>
-                Lassana<span className="text-brand-gold">LK</span> Admin
+              <Link href="/portal" onClick={() => setOpen(false)}>
+                <Logo suffix="Admin" markClassName="h-8 w-8" />
               </Link>
             </div>
             <div className="py-6 px-4 space-y-1">
@@ -53,8 +54,8 @@ export function AdminHeader() {
                     className={cn(
                       "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
                       isActive
-                        ? "bg-brand-purple text-white shadow-sm"
-                        : "text-muted-foreground hover:bg-brand-purple/10 hover:text-brand-purple"
+                        ? "bg-brand-ink text-white shadow-sm"
+                        : "text-muted-foreground hover:bg-brand-ink/10 hover:text-brand-ink"
                     )}
                   >
                     <Icon className="h-4 w-4" />
@@ -72,7 +73,7 @@ export function AdminHeader() {
           </SheetContent>
         </Sheet>
         
-        <Link href="/portal" className="font-heading text-lg font-bold text-brand-purple">
+        <Link href="/portal" className="font-heading text-lg font-bold text-brand-ink">
           Admin
         </Link>
       </div>
@@ -82,17 +83,17 @@ export function AdminHeader() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input 
             placeholder="Search orders, products..." 
-            className="pl-9 bg-brand-cream/30 border-border/40 focus-visible:ring-brand-purple h-9"
+            className="pl-9 bg-brand-sand/30 border-border/40 focus-visible:ring-brand-ink h-9"
           />
         </div>
       </div>
 
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-brand-purple hidden sm:flex">
+        <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-brand-ink hidden sm:flex">
           <Bell className="h-5 w-5" />
           <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-500" />
         </Button>
-        <div className="h-8 w-8 rounded-full bg-brand-purple text-white flex items-center justify-center text-sm font-bold ml-2">
+        <div className="h-8 w-8 rounded-full bg-brand-ink text-white flex items-center justify-center text-sm font-bold ml-2">
           A
         </div>
       </div>

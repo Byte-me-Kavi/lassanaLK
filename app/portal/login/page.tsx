@@ -43,12 +43,12 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-cream/50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-brand-sand/50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="flex justify-center text-brand-purple">
-          <Lock className="h-12 w-12 p-3 bg-brand-purple/10 rounded-full" />
+        <div className="flex justify-center text-brand-ink">
+          <Lock className="h-12 w-12 p-3 bg-brand-ink/10 rounded-full" />
         </div>
-        <h2 className="mt-6 text-center text-3xl font-heading font-bold text-brand-purple">
+        <h2 className="mt-6 text-center text-3xl font-heading font-bold text-brand-ink">
           Admin Dashboard
         </h2>
         <p className="mt-2 text-center text-sm text-muted-foreground">
@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-brand-cream/30"
+                  className="bg-brand-sand/30"
                 />
               </div>
             </div>
@@ -93,14 +93,14 @@ export default function AdminLoginPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="bg-brand-cream/30"
+                  className="bg-brand-sand/30"
                 />
               </div>
             </div>
 
             <Button 
               type="submit" 
-              className="w-full bg-brand-purple hover:bg-brand-purple-deep"
+              className="w-full bg-brand-ink hover:bg-brand-ink-deep"
               disabled={isLoading}
             >
               {isLoading ? "Signing in..." : "Sign in"}

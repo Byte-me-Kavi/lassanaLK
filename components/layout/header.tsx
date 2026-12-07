@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Heart, ShoppingBag, Menu } from "lucide-react";
@@ -12,9 +11,10 @@ import { useWishlistStore } from "@/stores/wishlist-store";
 import { useMounted } from "@/hooks/use-hooks";
 import { MobileNav } from "./mobile-nav";
 import { SearchDialog } from "./search-dialog";
+import { Logo } from "@/components/brand/logo";
 
 const iconButton =
-  "press relative flex h-10 w-10 items-center justify-center rounded-full text-brand-purple hover:bg-brand-cream/70";
+  "press relative flex h-10 w-10 items-center justify-center rounded-full text-brand-ink hover:bg-brand-sand/70";
 
 /**
  * Announcement bar + sticky header with logo, navigation, search, wishlist, and cart.
@@ -39,7 +39,7 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-brand-purple-deep px-4 py-2 text-center text-[13px] text-white/85">
+      <div className="bg-brand-ink-deep px-4 py-2 text-center text-[13px] text-white/85">
         Cash on delivery anywhere in Sri Lanka<span className="hidden sm:inline">. Pay when your order arrives</span>.
       </div>
 
@@ -47,7 +47,7 @@ export function Header() {
         className={cn(
           "sticky top-0 z-50 w-full border-b bg-white/90 backdrop-blur-lg transition-[box-shadow,border-color] duration-300",
           scrolled
-            ? "border-transparent shadow-[0_8px_30px_-12px_rgba(48,1,79,0.22)]"
+            ? "border-transparent shadow-[0_8px_30px_-12px_rgba(10,42,31,0.22)]"
             : "border-border"
         )}
       >
@@ -68,27 +68,17 @@ export function Header() {
             {/* Logo */}
             <Link
               href="/"
-              className="press flex shrink-0 items-center gap-2 justify-self-center lg:justify-self-start"
-              aria-label="Lassana LK home"
+              className="press flex shrink-0 items-center justify-self-center lg:justify-self-start"
+              aria-label="Kandyan Arts home"
             >
-              <Image
-                src="/logo/only logo.png"
-                alt=""
-                width={26}
-                height={44}
-                className="h-10 w-auto lg:h-11"
-                style={{ width: "auto" }}
-                priority
-              />
-              <span className="font-display text-[26px] leading-none text-brand-purple lg:text-[28px]">
-                Lassana <span className="text-brand-gold">LK</span>
-              </span>
+              <Logo priority className="text-lg lg:text-xl" markClassName="h-10 w-10 lg:h-11 lg:w-11" />
             </Link>
 
             {/* Desktop navigation */}
             <nav className="hidden items-center justify-center gap-1 lg:flex" aria-label="Main navigation">
               {NAV_LINKS.map((link) => {
-                const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+                // Section links (with a hash or query) are never "current"; pages are
+                const active = !/[#?]/.test(link.href) && pathname.startsWith(link.href);
                 return (
                   <Link
                     key={link.href}
@@ -96,7 +86,7 @@ export function Header() {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "link-rule px-3 py-2.5 text-[15px] font-medium transition-colors",
-                      active ? "text-brand-purple" : "text-foreground/75 hover:text-brand-purple"
+                      active ? "text-brand-ink" : "text-foreground/75 hover:text-brand-ink"
                     )}
                   >
                     {link.label}
@@ -118,7 +108,7 @@ export function Header() {
                 {mounted && wishlistCount > 0 && (
                   <span
                     key={wishlistCount}
-                    className="animate-bump absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-gold px-1 text-[10px] font-bold text-white"
+                    className="animate-bump absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-accent px-1 text-[10px] font-bold text-white"
                   >
                     {wishlistCount}
                   </span>
@@ -128,7 +118,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={openCart}
-                className="press flex h-10 items-center gap-2 rounded-full pl-2.5 pr-2.5 text-brand-purple hover:bg-brand-cream/70 sm:pr-4"
+                className="press flex h-10 items-center gap-2 rounded-full pl-2.5 pr-2.5 text-brand-ink hover:bg-brand-sand/70 sm:pr-4"
                 aria-label={`Shopping cart${mounted && cartItemCount > 0 ? ` (${cartItemCount} items)` : ""}`}
               >
                 <span className="relative">
@@ -136,7 +126,7 @@ export function Header() {
                   {mounted && cartItemCount > 0 && (
                     <span
                       key={cartItemCount}
-                      className="animate-bump absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-purple px-1 text-[10px] font-bold text-white ring-2 ring-white"
+                      className="animate-bump absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-ink px-1 text-[10px] font-bold text-white ring-2 ring-white"
                     >
                       {cartItemCount}
                     </span>

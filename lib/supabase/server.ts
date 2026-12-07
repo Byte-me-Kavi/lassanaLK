@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Supabase Server Client
+// Kandyan Arts — Supabase Server Client
 // =============================================================
 
 import { createServerClient } from "@supabase/ssr";

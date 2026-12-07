@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Next.js Middleware
+// Kandyan Arts — Next.js Middleware
 // =============================================================
 
 import { updateSession } from "@/lib/supabase/middleware";

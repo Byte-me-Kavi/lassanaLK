@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Application Constants
+// Kandyan Arts — Application Constants
 // =============================================================
 
 /**
@@ -7,10 +7,10 @@
  * All brand/config values centralized here for easy modification.
  */
 export const SITE_CONFIG = {
-  name: "Lassana LK",
-  tagline: "Beautiful jewelry, made personal.",
+  name: "Kandyan Arts",
+  tagline: "Pendants, medals, necklaces and wall art, crafted in Sri Lanka.",
   description:
-    "Discover elegant jewelry and personalized name pendants from Lassana LK. Shop beautiful designs with convenient Cash on Delivery ordering in Sri Lanka.",
+    "Kandyan Arts makes pendants, medals, necklaces and metal wall art in Sri Lanka. Order online and pay cash on delivery anywhere in the island.",
   // Set NEXT_PUBLIC_SITE_URL to the live domain in production
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://lassanalk.lk",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94755040704",
@@ -86,9 +86,8 @@ export const SRI_LANKAN_DISTRICTS = [
  * Navigation links for storefront header.
  */
 export const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/#shop", label: "Collections" },
-  { href: "/?personalized=1#shop", label: "Customize" },
+  { href: "/#shop", label: "Shop" },
+  { href: "/?personalized=1#shop", label: "Custom orders" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -100,7 +99,7 @@ export const FOOTER_LINKS = {
   shop: [
     { href: "/#shop", label: "All Products" },
     { href: "/?sort=newest#shop", label: "New Arrivals" },
-    { href: "/?personalized=1#shop", label: "Personalized Jewelry" },
+    { href: "/?personalized=1#shop", label: "Custom Orders" },
   ],
   help: [
     { href: "/contact", label: "Contact" },

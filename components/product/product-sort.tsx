@@ -40,7 +40,7 @@ export function ProductSort() {
       <Select items={SORT_OPTIONS} value={currentSort} onValueChange={handleSortChange}>
         <SelectTrigger
           aria-label="Sort products"
-          className="h-11 w-48 rounded-full border-border bg-white px-4 text-[15px] font-medium text-brand-purple"
+          className="h-11 w-48 rounded-full border-border bg-white px-4 text-[15px] font-medium text-brand-ink"
         >
           <SelectValue placeholder="Sort" />
         </SelectTrigger>

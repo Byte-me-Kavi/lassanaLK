@@ -41,9 +41,9 @@ export function StarRating({
               sizeMap[size],
               "transition-colors",
               filled
-                ? "fill-brand-gold text-brand-gold"
+                ? "fill-brand-accent text-brand-accent"
                 : halfFilled
-                  ? "fill-brand-gold/50 text-brand-gold"
+                  ? "fill-brand-accent/50 text-brand-accent"
                   : "fill-transparent text-border"
             )}
             aria-hidden="true"

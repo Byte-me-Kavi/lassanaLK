@@ -8,7 +8,7 @@ export default function OrderConfirmedPage({
   params: { orderNumber: string };
 }) {
   return (
-    <div className="bg-brand-cream min-h-screen flex items-center justify-center py-20 px-4">
+    <div className="bg-brand-sand min-h-screen flex items-center justify-center py-20 px-4">
       <div className="max-w-xl w-full bg-white rounded-3xl p-8 md:p-12 text-center shadow-xl border border-border relative overflow-hidden">
         {/* Decorative background circle */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-green-50 rounded-full -z-10" />
@@ -19,7 +19,7 @@ export default function OrderConfirmedPage({
           </div>
         </div>
 
-        <h1 className="font-heading text-3xl md:text-4xl font-semibold text-brand-purple mb-4">
+        <h1 className="font-heading text-3xl md:text-4xl font-semibold text-brand-ink mb-4">
           Order Confirmed!
         </h1>
         
@@ -45,13 +45,13 @@ export default function OrderConfirmedPage({
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button render={<Link href="/" />} size="lg" className="h-12 bg-brand-purple hover:bg-brand-purple-deep">
+          <Button render={<Link href="/" />} size="lg" className="h-12 bg-brand-ink hover:bg-brand-ink-deep">
             <span className="flex items-center">
               <ShoppingBag className="mr-2 h-4 w-4" />
               Continue Shopping
             </span>
           </Button>
-          <Button render={<Link href="/" />} variant="outline" size="lg" className="h-12 border-brand-purple text-brand-purple hover:bg-brand-cream">
+          <Button render={<Link href="/" />} variant="outline" size="lg" className="h-12 border-brand-ink text-brand-ink hover:bg-brand-sand">
             Return Home
           </Button>
         </div>

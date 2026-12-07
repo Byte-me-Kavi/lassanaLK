@@ -36,7 +36,7 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-heading font-bold text-brand-purple">Dashboard</h1>
+        <h1 className="text-3xl font-heading font-bold text-brand-ink">Dashboard</h1>
         <p className="text-muted-foreground mt-1">Overview of your store's performance.</p>
       </div>
 

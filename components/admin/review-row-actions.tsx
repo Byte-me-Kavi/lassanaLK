@@ -105,7 +105,7 @@ export function ReviewDialog({
 
           <div className="pt-4 flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button type="submit" disabled={isSubmitting} className="bg-brand-purple hover:bg-brand-purple-deep">
+            <Button type="submit" disabled={isSubmitting} className="bg-brand-ink hover:bg-brand-ink-deep">
               {isSubmitting ? "Saving..." : "Save Changes"}
             </Button>
           </div>
@@ -208,7 +208,7 @@ export function ReviewRowActions({ review }: { review: any }) {
         reviewId={review.id}
         initialData={initialData}
         trigger={
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-brand-purple" title="Edit">
+          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-brand-ink" title="Edit">
             <Edit className="h-4 w-4" />
           </Button>
         }

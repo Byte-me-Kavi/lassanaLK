@@ -167,7 +167,7 @@ export function CategoryRowActions({ category }: { category: any }) {
         categoryId={category.id} 
         initialData={initialData}
         trigger={
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-brand-purple">
+          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-brand-ink">
             <Edit className="h-4 w-4" />
           </Button>
         } 

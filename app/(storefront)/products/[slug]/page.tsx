@@ -41,7 +41,7 @@ function metaDescription(row: ProductRow) {
   const text = row.seo_description || row.short_description || row.description || "";
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean) return clean.length > 158 ? `${clean.slice(0, 155).trimEnd()}…` : clean;
-  return `${row.name} from Lassana LK. Made to order in Sri Lanka and paid cash on delivery.`;
+  return `${row.name} from Kandyan Arts. Made to order in Sri Lanka and paid cash on delivery.`;
 }
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -50,7 +50,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   if (!row) return { title: "Product not found", robots: { index: false } };
 
   const title = row.seo_title || row.name;
-  const socialTitle = `${title} | Lassana LK`;
+  const socialTitle = `${title} | Kandyan Arts`;
   const description = metaDescription(row);
   const image = primaryImageUrl(row);
   const path = `/products/${row.slug}`;
@@ -62,7 +62,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     openGraph: {
       type: "website",
       url: path,
-      siteName: "Lassana LK",
+      siteName: "Kandyan Arts",
       locale: "en_LK",
       title: socialTitle,
       description,

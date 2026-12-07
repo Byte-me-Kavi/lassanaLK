@@ -51,10 +51,10 @@ export function WhatsAppButton({ className }: WhatsAppButtonProps) {
       {showGreeting && (
         <div
           role="status"
-          className="relative max-w-60 rounded-2xl rounded-br-md bg-white py-3 pl-4 pr-9 text-sm leading-snug text-foreground shadow-[0_16px_40px_-12px_rgba(32,0,48,0.35)] ring-1 ring-border"
+          className="relative max-w-60 rounded-2xl rounded-br-md bg-white py-3 pl-4 pr-9 text-sm leading-snug text-foreground shadow-[0_16px_40px_-12px_rgba(10,42,31,0.3)] ring-1 ring-border"
           style={{ animation: "rise-in 420ms var(--ease-out) both" }}
         >
-          <p className="font-semibold text-brand-purple">Need help choosing?</p>
+          <p className="font-semibold text-brand-ink">Need help choosing?</p>
           <p className="mt-0.5 text-muted-foreground">Message us on WhatsApp and we will help you pick.</p>
           <button
             type="button"

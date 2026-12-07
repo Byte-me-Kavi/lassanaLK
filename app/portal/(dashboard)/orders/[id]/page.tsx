@@ -55,7 +55,7 @@ export default async function OrderDetailsPage(props: { params: Promise<{ id: st
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold font-heading text-brand-purple flex flex-wrap items-center gap-3">
+            <h1 className="text-xl sm:text-2xl font-bold font-heading text-brand-ink flex flex-wrap items-center gap-3">
               Order {order.order_number}
               {getStatusBadge(order.status)}
             </h1>
@@ -97,7 +97,7 @@ export default async function OrderDetailsPage(props: { params: Promise<{ id: st
                     )}
                     <div className="flex-1">
                       <div className="flex justify-between items-start">
-                        <h4 className="font-semibold text-brand-purple">{item.product_name}</h4>
+                        <h4 className="font-semibold text-brand-ink">{item.product_name}</h4>
                         <p className="font-medium">Rs. {item.total}</p>
                       </div>
                       <p className="text-sm text-muted-foreground mt-1">
@@ -105,8 +105,8 @@ export default async function OrderDetailsPage(props: { params: Promise<{ id: st
                       </p>
                       
                       {item.customizations && item.customizations.length > 0 && (
-                        <div className="mt-3 bg-brand-cream/30 p-3 rounded-md border border-border/40 space-y-1">
-                          <p className="text-xs font-semibold text-brand-purple uppercase tracking-wider mb-2">Personalization</p>
+                        <div className="mt-3 bg-brand-sand/30 p-3 rounded-md border border-border/40 space-y-1">
+                          <p className="text-xs font-semibold text-brand-ink uppercase tracking-wider mb-2">Personalization</p>
                           {item.customizations.map((c: any) => (
                             <div key={c.id} className="text-sm flex">
                               <span className="text-muted-foreground w-32 shrink-0">{c.field_label}:</span>
@@ -138,7 +138,7 @@ export default async function OrderDetailsPage(props: { params: Promise<{ id: st
                 </div>
                 <div className="border-t border-border/50 pt-2 mt-2 flex justify-between font-semibold text-lg">
                   <span>Total</span>
-                  <span className="text-brand-purple">Rs. {order.total}</span>
+                  <span className="text-brand-ink">Rs. {order.total}</span>
                 </div>
                 
                 <div className="mt-4 pt-4 border-t border-border/50 flex items-center gap-2 text-sm">
@@ -167,7 +167,7 @@ export default async function OrderDetailsPage(props: { params: Promise<{ id: st
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-start gap-3">
-                <User className="h-5 w-5 text-brand-purple shrink-0 mt-0.5" />
+                <User className="h-5 w-5 text-brand-ink shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium">{order.customer_name}</p>
                   {order.customer_email && <p className="text-sm text-muted-foreground">{order.customer_email}</p>}
@@ -175,7 +175,7 @@ export default async function OrderDetailsPage(props: { params: Promise<{ id: st
               </div>
               
               <div className="flex items-start gap-3">
-                <Phone className="h-5 w-5 text-brand-purple shrink-0 mt-0.5" />
+                <Phone className="h-5 w-5 text-brand-ink shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm">{order.customer_phone}</p>
                   {order.customer_whatsapp && order.customer_whatsapp !== order.customer_phone && (
@@ -185,7 +185,7 @@ export default async function OrderDetailsPage(props: { params: Promise<{ id: st
               </div>
               
               <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-brand-purple shrink-0 mt-0.5" />
+                <MapPin className="h-5 w-5 text-brand-ink shrink-0 mt-0.5" />
                 <div className="text-sm space-y-1">
                   <p>{order.address}</p>
                   <p>{order.city}, {order.district}</p>

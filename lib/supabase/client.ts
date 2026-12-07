@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Supabase Browser Client
+// Kandyan Arts — Supabase Browser Client
 // =============================================================
 
 import { createBrowserClient } from "@supabase/ssr";

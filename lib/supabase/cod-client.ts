@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — COD Order Management Supabase Client
+// Kandyan Arts — COD Order Management Supabase Client
 // =============================================================
 
 import { createClient } from "@supabase/supabase-js";
@@ -9,7 +9,7 @@ import { createClient } from "@supabase/supabase-js";
  *
  * This is a separate Supabase project used for waybill tracking
  * and courier order management. When a customer places an order
- * on Lassana LK, we also insert a record into this system so
+ * on Kandyan Arts, we also insert a record into this system so
  * it auto-assigns a waybill number.
  *
  * ⚠️ SERVER-SIDE ONLY — uses the anon key with service-level

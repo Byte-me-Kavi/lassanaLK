@@ -32,7 +32,7 @@ export function ProductRowActions({ productId, productName }: { productId: strin
   return (
     <div className="flex items-center justify-end gap-2">
       <Link href={`/portal/products/${productId}/edit`}>
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-brand-purple">
+        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-brand-ink">
           <Edit className="h-4 w-4" />
         </Button>
       </Link>

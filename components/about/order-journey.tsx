@@ -8,8 +8,8 @@ interface Step {
   text: string;
 }
 
-const GOLD_DASH_X = "repeating-linear-gradient(90deg, #EBB668 0 7px, transparent 7px 11px)";
-const GOLD_DASH_Y = "repeating-linear-gradient(180deg, #EBB668 0 7px, transparent 7px 11px)";
+const GOLD_DASH_X = "repeating-linear-gradient(90deg, #E2C47F 0 7px, transparent 7px 11px)";
+const GOLD_DASH_Y = "repeating-linear-gradient(180deg, #E2C47F 0 7px, transparent 7px 11px)";
 
 /**
  * The four stages of an order, joined by a gold "chain" that draws itself
@@ -53,7 +53,7 @@ export function OrderJourney({ steps }: { steps: Step[] }) {
         <li key={step.title} className="relative flex gap-5 lg:flex-col lg:items-center lg:gap-0 lg:text-center">
           <span
             className={cn(
-              "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-brand-gold-light bg-brand-purple-deep text-[15px] font-bold text-brand-gold-light transition-[transform,opacity] duration-500 ease-out",
+              "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-brand-accent-light bg-brand-ink-deep text-[15px] font-bold text-brand-accent-light transition-[transform,opacity] duration-500 ease-out",
               inView ? "scale-100 opacity-100" : "scale-75 opacity-0"
             )}
             style={{ transitionDelay: `${150 + i * 300}ms` }}

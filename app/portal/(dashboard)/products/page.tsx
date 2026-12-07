@@ -37,11 +37,11 @@ export default async function AdminProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-heading font-bold text-brand-purple">Products</h1>
+          <h1 className="text-3xl font-heading font-bold text-brand-ink">Products</h1>
           <p className="text-muted-foreground mt-1">Manage your store inventory and catalog.</p>
         </div>
         
-        <Button render={<Link href="/portal/products/new" />} nativeButton={false} className="bg-brand-purple hover:bg-brand-purple-deep">
+        <Button render={<Link href="/portal/products/new" />} nativeButton={false} className="bg-brand-ink hover:bg-brand-ink-deep">
           <Plus className="mr-2 h-4 w-4" />
           Add Product
         </Button>
@@ -51,7 +51,7 @@ export default async function AdminProductsPage() {
         <div className="p-4 border-b border-border/40 flex items-center gap-4">
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search products..." className="pl-9 bg-brand-cream/30" />
+            <Input placeholder="Search products..." className="pl-9 bg-brand-sand/30" />
           </div>
         </div>
         

@@ -3,7 +3,7 @@ import { AdminHeader } from "@/components/admin/admin-header";
 
 export const metadata = {
   title: "Admin Dashboard",
-  description: "Store management dashboard for Lassana LK.",
+  description: "Store management dashboard for Kandyan Arts.",
 };
 
 import { createClient } from "@/lib/supabase/server";
@@ -21,7 +21,7 @@ export default async function AdminLayout({
     redirect("/portal/login");
   }
   return (
-    <div className="flex min-h-screen bg-brand-cream/10">
+    <div className="flex min-h-screen bg-brand-sand/10">
       <AdminSidebar />
       <div className="flex-1 flex flex-col min-w-0">
         <AdminHeader />

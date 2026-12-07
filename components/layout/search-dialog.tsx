@@ -58,7 +58,7 @@ export function SearchDialog() {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger
-        className="press hidden h-10 w-10 items-center justify-center rounded-full text-brand-purple hover:bg-brand-cream/70 sm:flex"
+        className="press hidden h-10 w-10 items-center justify-center rounded-full text-brand-ink hover:bg-brand-sand/70 sm:flex"
         aria-label="Search products"
       >
         <Search className="h-5 w-5" />
@@ -67,11 +67,11 @@ export function SearchDialog() {
       <DialogContent className="top-[18%] translate-y-0 overflow-hidden rounded-2xl p-0 sm:max-w-xl" showCloseButton={false}>
         <div className="sr-only">
           <DialogTitle>Search Products</DialogTitle>
-          <DialogDescription>Search for personalized jewelry and gifts</DialogDescription>
+          <DialogDescription>Search pendants, medals, necklaces and wall art</DialogDescription>
         </div>
         
         <div className="flex items-center border-b border-border px-4">
-          <Search className="h-5 w-5 shrink-0 text-brand-purple" />
+          <Search className="h-5 w-5 shrink-0 text-brand-ink" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -96,9 +96,9 @@ export function SearchDialog() {
                     key={product.id}
                     href={`/products/${product.slug}`}
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-brand-cream/60 focus-visible:bg-brand-cream/60"
+                    className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-brand-sand/60 focus-visible:bg-brand-sand/60"
                   >
-                    <div className="relative h-12 w-12 rounded-md bg-brand-cream overflow-hidden shrink-0">
+                    <div className="relative h-12 w-12 rounded-md bg-brand-sand overflow-hidden shrink-0">
                       {image && (
                         <Image
                           src={image.url}
@@ -111,7 +111,7 @@ export function SearchDialog() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="truncate text-[15px] font-medium text-foreground">{product.name}</p>
-                      <p className="tabular text-sm font-semibold text-brand-purple">{formatPrice(product.price, false)}</p>
+                      <p className="tabular text-sm font-semibold text-brand-ink">{formatPrice(product.price, false)}</p>
                     </div>
                   </Link>
                 );

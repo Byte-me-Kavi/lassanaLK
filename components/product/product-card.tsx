@@ -58,20 +58,20 @@ export function ProductCard({ product, className, priority = false }: ProductCar
   };
 
   const actionClass =
-    "press flex h-10 w-full items-center justify-center gap-2 rounded-full bg-brand-cream/80 text-sm font-semibold text-brand-purple hover:bg-brand-purple hover:text-white disabled:opacity-50 disabled:hover:bg-brand-cream/80 disabled:hover:text-brand-purple sm:h-11";
+    "press flex h-10 w-full items-center justify-center gap-2 rounded-full bg-brand-sand/80 text-sm font-semibold text-brand-ink hover:bg-brand-ink hover:text-white disabled:opacity-50 disabled:hover:bg-brand-sand/80 disabled:hover:text-brand-ink sm:h-11";
 
   return (
     <article
       className={cn(
-        "group flex flex-col rounded-2xl border border-border bg-white p-2 shadow-[0_1px_2px_rgba(48,1,79,0.04)] transition-[border-color,box-shadow,transform] duration-300 ease-out sm:p-2.5",
-        "[@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-brand-purple/30 [@media(hover:hover)]:hover:shadow-[0_18px_40px_-22px_rgba(48,1,79,0.45)]",
+        "group flex flex-col rounded-2xl border border-border bg-white p-2 shadow-[0_1px_2px_rgba(10,42,31,0.04)] transition-[border-color,box-shadow,transform] duration-300 ease-out sm:p-2.5",
+        "[@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-brand-ink/30 [@media(hover:hover)]:hover:shadow-[0_18px_40px_-22px_rgba(10,42,31,0.45)]",
         className
       )}
     >
       <div className="relative">
         <Link
           href={href}
-          className="relative block aspect-square overflow-hidden rounded-xl bg-brand-cream/50"
+          className="relative block aspect-square overflow-hidden rounded-xl bg-brand-sand/50"
           aria-label={product.name}
         >
           {primaryImage ? (
@@ -96,19 +96,19 @@ export function ProductCard({ product, className, priority = false }: ProductCar
             </>
           ) : (
             <div className="flex h-full w-full items-center justify-center">
-              <ShoppingBag className="h-10 w-10 text-brand-purple/20" />
+              <ShoppingBag className="h-10 w-10 text-brand-ink/20" />
             </div>
           )}
 
           {/* Status */}
           <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5">
             {product.is_new && (
-              <span className="rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand-purple shadow-sm">
+              <span className="rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand-ink shadow-sm">
                 New
               </span>
             )}
             {product.is_best_seller && (
-              <span className="rounded-full bg-brand-purple px-2.5 py-1 text-xs font-semibold text-brand-gold-light shadow-sm">
+              <span className="rounded-full bg-brand-ink px-2.5 py-1 text-xs font-semibold text-brand-accent-light shadow-sm">
                 Best seller
               </span>
             )}
@@ -125,7 +125,7 @@ export function ProductCard({ product, className, priority = false }: ProductCar
           onClick={handleWishlist}
           className={cn(
             "press absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 shadow-sm backdrop-blur-sm",
-            isWishlisted ? "text-brand-purple" : "text-foreground/60 hover:text-brand-purple"
+            isWishlisted ? "text-brand-ink" : "text-foreground/60 hover:text-brand-ink"
           )}
           aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
           aria-pressed={isWishlisted}
@@ -139,13 +139,13 @@ export function ProductCard({ product, className, priority = false }: ProductCar
 
       <div className="flex flex-1 flex-col px-1.5 pb-1 pt-3 sm:px-2">
         <Link href={href} className="block">
-          <h3 className="text-[15px] font-semibold leading-snug tracking-normal text-foreground transition-colors line-clamp-2 group-hover:text-brand-purple md:text-base">
+          <h3 className="text-[15px] font-semibold leading-snug tracking-normal text-foreground transition-colors line-clamp-2 group-hover:text-brand-ink md:text-base">
             {product.name}
           </h3>
         </Link>
 
         {materialName && (
-          <p className="mt-1 text-[13px] font-medium text-brand-gold-deep">{materialName}</p>
+          <p className="mt-1 text-[13px] font-medium text-brand-accent-deep">{materialName}</p>
         )}
 
         {(product.review_count ?? 0) > 0 && (

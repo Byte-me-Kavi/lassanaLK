@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — SEO helpers (site URL, shared copy, structured data)
+// Kandyan Arts — SEO helpers (site URL, shared copy, structured data)
 // =============================================================
 
 import { SITE_CONFIG, SOCIAL_LINKS } from "./constants";
@@ -13,22 +13,20 @@ export function absoluteUrl(path = "/") {
 }
 
 export const SEO_COPY = {
-  defaultTitle: "Lassana LK | Personalized Name Pendants & Jewelry in Sri Lanka",
+  defaultTitle: "Kandyan Arts | Pendants, Medals, Necklaces & Wall Art in Sri Lanka",
   description:
-    "Personalized name pendants, custom jewelry and laser-cut 2D metal signs, made to order in Sri Lanka. Order online and pay cash on delivery anywhere in the island.",
+    "Pendants, medals, necklaces and metal wall art, crafted in Sri Lanka. Order online and pay cash on delivery anywhere in the island.",
   keywords: [
-    "Lassana LK",
+    "Kandyan Arts",
+    "pendants Sri Lanka",
     "name pendant Sri Lanka",
-    "personalized jewelry Sri Lanka",
-    "custom name necklace",
-    "name necklace Sri Lanka",
+    "custom medals Sri Lanka",
+    "necklaces Sri Lanka",
+    "metal wall art Sri Lanka",
+    "laser cut wall art",
     "personalized gifts Sri Lanka",
-    "custom jewelry",
-    "18k gold plated jewelry",
-    "2D metal sign",
-    "laser cut metal sign",
-    "cash on delivery jewelry",
-    "online jewelry store Sri Lanka",
+    "custom jewelry Sri Lanka",
+    "cash on delivery Sri Lanka",
   ],
 };
 
@@ -45,7 +43,7 @@ export function storeJsonLd() {
         "@id": `${SITE_URL}/#store`,
         name: SITE_CONFIG.name,
         url: SITE_URL,
-        logo: absoluteUrl("/logo/full%20logo.png"),
+        logo: absoluteUrl("/logo/kandyan-arts-k.png"),
         image: absoluteUrl("/opengraph-image"),
         description: SEO_COPY.description,
         slogan: SITE_CONFIG.tagline,

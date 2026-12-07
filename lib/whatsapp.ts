@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — WhatsApp Deep Link Generator
+// Kandyan Arts — WhatsApp Deep Link Generator
 // =============================================================
 
 import { SITE_CONFIG } from "./constants";
@@ -27,7 +27,7 @@ export function createWhatsAppLink(message: string): string {
  */
 export function generalInquiryLink(): string {
   return createWhatsAppLink(
-    `Hi Lassana LK,\n\nI'd like to know more about your jewelry collection.`
+    `Hi Kandyan Arts,\n\nI'd like to know more about your collection.`
   );
 }
 
@@ -38,7 +38,7 @@ export function productInquiryLink(
   productName: string,
   sku?: string | null
 ): string {
-  let message = `Hi Lassana LK,\n\nI'm interested in:\n${productName}`;
+  let message = `Hi Kandyan Arts,\n\nI'm interested in:\n${productName}`;
   if (sku) {
     message += `\n\nProduct ID: ${sku}`;
   }
@@ -54,7 +54,7 @@ export function customizedProductInquiryLink(
   customizations: CustomizationValue[],
   sku?: string | null
 ): string {
-  let message = `Hi Lassana LK,\n\nI would like to order:\n\n${productName}`;
+  let message = `Hi Kandyan Arts,\n\nI would like to order:\n\n${productName}`;
 
   if (sku) {
     message += `\nProduct ID: ${sku}`;
@@ -75,7 +75,7 @@ export function customizedProductInquiryLink(
  */
 export function orderInquiryLink(orderNumber: string): string {
   return createWhatsAppLink(
-    `Hi Lassana LK,\n\nI'd like to check on my order:\n\nOrder Number: ${orderNumber}`
+    `Hi Kandyan Arts,\n\nI'd like to check on my order:\n\nOrder Number: ${orderNumber}`
   );
 }
 
@@ -94,7 +94,7 @@ export function adminContactCustomerLink(
       : `94${phone}`;
 
   return `${WHATSAPP_BASE}${formattedPhone}?text=${encodeURIComponent(
-    `Hi, this is Lassana LK regarding your order ${orderNumber}.`
+    `Hi, this is Kandyan Arts regarding your order ${orderNumber}.`
   )}`;
 }
 
@@ -102,7 +102,7 @@ export function adminContactCustomerLink(
  * Generate a WhatsApp link for cart items (post-checkout).
  */
 export function cartSummaryLink(items: CartItem[]): string {
-  let message = "Hi Lassana LK,\n\nI'm interested in ordering:\n";
+  let message = "Hi Kandyan Arts,\n\nI'm interested in ordering:\n";
 
   for (const item of items) {
     message += `\n• ${item.productName} (×${item.quantity})`;

@@ -27,7 +27,7 @@ export function LoadingSpinner({
       role="status"
       aria-label={label}
     >
-      <Loader2 className={cn(sizeMap[size], "animate-spin text-brand-purple")} />
+      <Loader2 className={cn(sizeMap[size], "animate-spin text-brand-ink")} />
       <span className="sr-only">{label}</span>
     </div>
   );

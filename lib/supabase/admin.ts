@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Supabase Admin Client (Service Role)
+// Kandyan Arts — Supabase Admin Client (Service Role)
 // =============================================================
 
 import { createClient } from "@supabase/supabase-js";

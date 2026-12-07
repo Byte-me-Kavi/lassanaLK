@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Ornament library for the name pendant preview
+// Kandyan Arts — Ornament library for the name pendant preview
 // =============================================================
 //
 // Everything is drawn in font units (lettering at 100px, baseline at y = 0)

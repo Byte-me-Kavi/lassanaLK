@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Cart Store (Zustand + localStorage persistence)
+// Kandyan Arts — Cart Store (Zustand + localStorage persistence)
 // =============================================================
 
 import { create } from "zustand";

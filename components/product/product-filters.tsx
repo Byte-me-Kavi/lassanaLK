@@ -103,7 +103,7 @@ function FilterGroup({
             <button
               type="button"
               onClick={onToggleExpanded}
-              className="mt-1 px-2 py-1 text-[13px] font-semibold text-brand-gold-deep underline-offset-4 hover:underline"
+              className="mt-1 px-2 py-1 text-[13px] font-semibold text-brand-accent-deep underline-offset-4 hover:underline"
             >
               {expanded ? "Show fewer" : `Show all ${count}`}
             </button>
@@ -128,10 +128,10 @@ function RadioDot({ on }: { on: boolean }) {
       aria-hidden
       className={cn(
         "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors",
-        on ? "border-brand-purple" : "border-brand-purple/35"
+        on ? "border-brand-ink" : "border-brand-ink/35"
       )}
     >
-      <span className={cn("h-2 w-2 rounded-full bg-brand-purple transition-transform duration-150", on ? "scale-100" : "scale-0")} />
+      <span className={cn("h-2 w-2 rounded-full bg-brand-ink transition-transform duration-150", on ? "scale-100" : "scale-0")} />
     </span>
   );
 }
@@ -142,17 +142,17 @@ export function ProductFilters({ materials = [], categories = [], className }: F
   const [allMaterials, setAllMaterials] = useState(false);
 
   const rowClass =
-    "flex h-[30px] w-full items-center gap-2.5 rounded-lg px-2 text-left text-sm transition-colors hover:bg-brand-cream/60";
+    "flex h-[30px] w-full items-center gap-2.5 rounded-lg px-2 text-left text-sm transition-colors hover:bg-brand-sand/60";
 
   return (
     <div className={cn("space-y-3", className)}>
       <div className="flex h-7 items-center justify-between">
-        <p className="text-base font-semibold text-brand-purple">Filter</p>
+        <p className="text-base font-semibold text-brand-ink">Filter</p>
         {f.activeCount > 0 && (
           <button
             type="button"
             onClick={f.clearAll}
-            className="text-[13px] font-semibold text-brand-gold-deep underline-offset-4 hover:underline"
+            className="text-[13px] font-semibold text-brand-accent-deep underline-offset-4 hover:underline"
           >
             Clear all
           </button>
@@ -175,7 +175,7 @@ export function ProductFilters({ materials = [], categories = [], className }: F
             type="button"
             onClick={() => f.setCategory("")}
             aria-pressed={!f.category}
-            className={cn(rowClass, !f.category ? "bg-brand-cream/70 font-semibold text-brand-purple" : "text-foreground/80")}
+            className={cn(rowClass, !f.category ? "bg-brand-sand/70 font-semibold text-brand-ink" : "text-foreground/80")}
           >
             <RadioDot on={!f.category} />
             All categories
@@ -189,7 +189,7 @@ export function ProductFilters({ materials = [], categories = [], className }: F
                 type="button"
                 onClick={() => f.setCategory(cat.slug)}
                 aria-pressed={on}
-                className={cn(rowClass, on ? "bg-brand-cream/70 font-semibold text-brand-purple" : "text-foreground/80")}
+                className={cn(rowClass, on ? "bg-brand-sand/70 font-semibold text-brand-ink" : "text-foreground/80")}
               >
                 <RadioDot on={on} />
                 <span className="truncate">{cat.name}</span>
@@ -211,7 +211,7 @@ export function ProductFilters({ materials = [], categories = [], className }: F
             <li key={mat.slug}>
               <label
                 htmlFor={`mat-${mat.slug}`}
-                className={cn(rowClass, "cursor-pointer", on ? "font-semibold text-brand-purple" : "text-foreground/80")}
+                className={cn(rowClass, "cursor-pointer", on ? "font-semibold text-brand-ink" : "text-foreground/80")}
               >
                 <Checkbox id={`mat-${mat.slug}`} checked={on} onCheckedChange={() => f.toggleMaterial(mat.slug)} />
                 <span className="truncate">{mat.name}</span>
@@ -231,11 +231,11 @@ export function MobileFilterButton({ materials, categories, resultCount }: Filte
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="press inline-flex h-11 items-center gap-2 rounded-full border border-border bg-white px-4 text-[15px] font-medium text-brand-purple hover:bg-brand-cream lg:hidden">
+      <SheetTrigger className="press inline-flex h-11 items-center gap-2 rounded-full border border-border bg-white px-4 text-[15px] font-medium text-brand-ink hover:bg-brand-sand lg:hidden">
         <SlidersHorizontal className="h-4 w-4" />
         Filter
         {f.activeCount > 0 && (
-          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-purple px-1.5 text-xs font-bold text-white">
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-ink px-1.5 text-xs font-bold text-white">
             {f.activeCount}
           </span>
         )}
@@ -250,7 +250,7 @@ export function MobileFilterButton({ materials, categories, resultCount }: Filte
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="press h-12 w-full rounded-full bg-brand-purple text-[15px] font-semibold text-white hover:bg-brand-purple-light"
+            className="press h-12 w-full rounded-full bg-brand-ink text-[15px] font-semibold text-white hover:bg-brand-ink-soft"
           >
             {resultCount === 1 ? "Show 1 piece" : `Show ${resultCount} pieces`}
           </button>
@@ -284,7 +284,7 @@ export function ActiveFilters({ materials = [], categories = [] }: FilterData) {
           type="button"
           onClick={t.remove}
           aria-label={`Remove filter: ${t.label}`}
-          className="press inline-flex h-8 items-center gap-1.5 rounded-full bg-brand-cream/80 pl-3 pr-2 text-[13px] font-semibold text-brand-purple hover:bg-brand-cream"
+          className="press inline-flex h-8 items-center gap-1.5 rounded-full bg-brand-sand/80 pl-3 pr-2 text-[13px] font-semibold text-brand-ink hover:bg-brand-sand"
         >
           {t.label}
           <X className="h-3.5 w-3.5" />
@@ -293,7 +293,7 @@ export function ActiveFilters({ materials = [], categories = [] }: FilterData) {
       <button
         type="button"
         onClick={f.clearAll}
-        className="px-1 text-[13px] font-semibold text-brand-gold-deep underline-offset-4 hover:underline"
+        className="px-1 text-[13px] font-semibold text-brand-accent-deep underline-offset-4 hover:underline"
       >
         Clear all
       </button>

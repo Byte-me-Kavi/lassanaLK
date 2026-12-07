@@ -30,7 +30,7 @@ export default function WishlistPage() {
       <div className="container-main max-w-5xl">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-heading font-semibold text-brand-purple mb-2">
+            <h1 className="text-3xl md:text-4xl font-heading font-semibold text-brand-ink mb-2">
               Your wishlist
             </h1>
             <p className="text-muted-foreground">
@@ -46,14 +46,14 @@ export default function WishlistPage() {
 
         {items.length === 0 ? (
           <div className="bg-white rounded-2xl border border-border p-12 text-center flex flex-col items-center">
-            <div className="h-20 w-20 bg-brand-cream rounded-full flex items-center justify-center text-brand-purple mb-6">
+            <div className="h-20 w-20 bg-brand-sand rounded-full flex items-center justify-center text-brand-ink mb-6">
               <HeartCrack className="h-10 w-10" />
             </div>
             <h2 className="text-2xl font-heading font-semibold mb-2">Your wishlist is empty</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">
               You haven't saved any items yet. Start browsing our collection and click the heart icon to save your favorites.
             </p>
-            <Button render={<Link href="/#shop" />} size="lg" className="press h-12 rounded-full bg-brand-purple px-7 font-semibold hover:bg-brand-purple-light">
+            <Button render={<Link href="/#shop" />} size="lg" className="press h-12 rounded-full bg-brand-ink px-7 font-semibold hover:bg-brand-ink-soft">
               Explore Collection
             </Button>
           </div>
@@ -61,7 +61,7 @@ export default function WishlistPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {items.map((item) => (
               <div key={item.productId} className="flex flex-col group">
-                <Link href={`/products/${item.productSlug}`} className="relative mb-4 block aspect-4/5 overflow-hidden rounded-2xl bg-brand-cream/50">
+                <Link href={`/products/${item.productSlug}`} className="relative mb-4 block aspect-4/5 overflow-hidden rounded-2xl bg-brand-sand/50">
                   {item.imageUrl ? (
                     <Image 
                       src={item.imageUrl} 
@@ -77,7 +77,7 @@ export default function WishlistPage() {
                   )}
                 </Link>
                 
-                <Link href={`/products/${item.productSlug}`} className="font-semibold text-foreground hover:text-brand-purple transition-colors mb-1 line-clamp-1">
+                <Link href={`/products/${item.productSlug}`} className="font-semibold text-foreground hover:text-brand-ink transition-colors mb-1 line-clamp-1">
                   {item.productName}
                 </Link>
                 
@@ -87,7 +87,7 @@ export default function WishlistPage() {
                 
                 <div className="mt-auto flex gap-2">
                   <Button 
-                    className="press h-11 flex-1 rounded-full bg-brand-purple font-semibold hover:bg-brand-purple-light" 
+                    className="press h-11 flex-1 rounded-full bg-brand-ink font-semibold hover:bg-brand-ink-soft" 
                     onClick={() => handleMoveToCart(item)}
                   >
                     View Product

@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — Utility Functions
+// Kandyan Arts — Utility Functions
 // =============================================================
 
 // Re-export cn from the shadcn "cn" package

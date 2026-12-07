@@ -19,7 +19,7 @@ interface Review {
 const RATING_WORDS = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
 
 const fieldClass =
-  "h-12 rounded-xl border-input bg-white px-4 text-base focus-visible:border-brand-purple focus-visible:ring-3 focus-visible:ring-brand-purple/15";
+  "h-12 rounded-xl border-input bg-white px-4 text-base focus-visible:border-brand-ink focus-visible:ring-3 focus-visible:ring-brand-ink/15";
 
 export function ProductReviews({ productId, initialReviews }: { productId: string, initialReviews: Review[] }) {
   const [hasReviewed, setHasReviewed] = useState(false);
@@ -94,7 +94,7 @@ export function ProductReviews({ productId, initialReviews }: { productId: strin
             <h2 id="reviews-heading">Reviews</h2>
             {initialReviews.length > 0 && (
               <div className="flex items-center gap-3">
-                <span className="tabular font-heading font-semibold text-4xl text-brand-purple">{average.toFixed(1)}</span>
+                <span className="tabular font-heading font-semibold text-4xl text-brand-ink">{average.toFixed(1)}</span>
                 <div>
                   <StarRating rating={average} />
                   <p className="mt-0.5 text-sm text-muted-foreground">
@@ -114,7 +114,7 @@ export function ProductReviews({ productId, initialReviews }: { productId: strin
               {initialReviews.map((review) => (
                 <li key={review.id} className="py-6 first:pt-0">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-cream font-heading font-semibold text-lg text-brand-purple">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-sand font-heading font-semibold text-lg text-brand-ink">
                       {review.customer_name.trim().charAt(0).toUpperCase()}
                     </span>
                     <span className="font-semibold text-foreground">{review.customer_name}</span>
@@ -157,13 +157,13 @@ export function ProductReviews({ productId, initialReviews }: { productId: strin
                           <Star
                             className={cn(
                               "h-7 w-7 transition-colors duration-150",
-                              shownRating >= star ? "fill-brand-gold text-brand-gold" : "fill-transparent text-border"
+                              shownRating >= star ? "fill-brand-accent text-brand-accent" : "fill-transparent text-border"
                             )}
                           />
                         </button>
                       ))}
                     </div>
-                    <span className="text-sm font-medium text-brand-gold-deep">{RATING_WORDS[shownRating]}</span>
+                    <span className="text-sm font-medium text-brand-accent-deep">{RATING_WORDS[shownRating]}</span>
                   </div>
                 </fieldset>
                 <div>
@@ -179,13 +179,13 @@ export function ProductReviews({ productId, initialReviews }: { productId: strin
                     onChange={(e) => setReviewText(e.target.value)}
                     placeholder="How does it look and feel? Would you gift it?"
                     rows={4}
-                    className="rounded-xl border-input bg-white px-4 py-3 text-base focus-visible:border-brand-purple focus-visible:ring-3 focus-visible:ring-brand-purple/15"
+                    className="rounded-xl border-input bg-white px-4 py-3 text-base focus-visible:border-brand-ink focus-visible:ring-3 focus-visible:ring-brand-ink/15"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="press flex h-12 w-full items-center justify-center rounded-full bg-brand-purple text-[15px] font-semibold text-white hover:bg-brand-purple-light disabled:opacity-50"
+                  className="press flex h-12 w-full items-center justify-center rounded-full bg-brand-ink text-[15px] font-semibold text-white hover:bg-brand-ink-soft disabled:opacity-50"
                 >
                   {isSubmitting ? "Sending…" : "Send review"}
                 </button>
@@ -193,7 +193,7 @@ export function ProductReviews({ productId, initialReviews }: { productId: strin
             </>
           ) : (
             <div className="text-center">
-              <p className="font-heading font-semibold text-2xl text-brand-purple">Thank you</p>
+              <p className="font-heading font-semibold text-2xl text-brand-ink">Thank you</p>
               <p className="mt-2 text-[15px] text-muted-foreground">
                 You&apos;ve reviewed this piece. Your review shows here once it&apos;s approved.
               </p>

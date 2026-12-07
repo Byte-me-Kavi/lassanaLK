@@ -32,7 +32,7 @@ export function PriceDisplay({
     <div className={cn("tabular flex flex-wrap items-baseline gap-x-2", className)}>
       <span
         className={cn(
-          "font-semibold text-brand-purple",
+          "font-semibold text-brand-ink",
           sizeClasses[size]
         )}
       >

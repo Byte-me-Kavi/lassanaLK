@@ -1,5 +1,5 @@
 // =============================================================
-// Lassana LK — TypeScript Type Definitions
+// Kandyan Arts — TypeScript Type Definitions
 // =============================================================
 
 import type { OrderStatus, CustomizationFieldType } from "./constants";

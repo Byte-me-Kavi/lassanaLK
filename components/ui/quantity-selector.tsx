@@ -39,7 +39,7 @@ export function QuantitySelector({
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-full border border-border bg-white text-brand-purple",
+        "inline-flex items-center rounded-full border border-border bg-white text-brand-ink",
         className
       )}
       role="group"
@@ -52,7 +52,7 @@ export function QuantitySelector({
         className={cn(
           buttonSize,
           "press flex items-center justify-center rounded-full",
-          "hover:bg-brand-cream/70 disabled:opacity-35 disabled:cursor-not-allowed"
+          "hover:bg-brand-sand/70 disabled:opacity-35 disabled:cursor-not-allowed"
         )}
         aria-label="Decrease quantity"
       >
@@ -75,7 +75,7 @@ export function QuantitySelector({
         className={cn(
           buttonSize,
           "press flex items-center justify-center rounded-full",
-          "hover:bg-brand-cream/70 disabled:opacity-35 disabled:cursor-not-allowed"
+          "hover:bg-brand-sand/70 disabled:opacity-35 disabled:cursor-not-allowed"
         )}
         aria-label="Increase quantity"
       >

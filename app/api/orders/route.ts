@@ -157,7 +157,7 @@ export async function POST(req: Request) {
           cod: total,
           description: productDescriptions.join(" | "),
           actual_value: calculatedSubtotal,
-          manager_id: "61bd052f-c02e-455d-87f8-8c0a9545c145" // Specific manager for automated Lassana LK orders
+          manager_id: "61bd052f-c02e-455d-87f8-8c0a9545c145" // Specific manager for automated Kandyan Arts orders
         })
         .select("waybill_id")
         .single();
@@ -168,7 +168,7 @@ export async function POST(req: Request) {
         waybillId = codOrder?.waybill_id ?? null;
         console.log(`[COD Integration] Order ${orderNumber} created with waybill: ${waybillId}`);
 
-        // Update the Lassana LK order with the waybill ID for reference
+        // Update the Kandyan Arts order with the waybill ID for reference
         if (waybillId) {
           await supabase
             .from("orders")

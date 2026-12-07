@@ -258,7 +258,7 @@ export function ProductForm({
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-heading font-bold text-brand-purple">
+          <h2 className="text-2xl font-heading font-bold text-brand-ink">
             {productId ? "Edit Product" : "Add New Product"}
           </h2>
           <p className="text-muted-foreground text-sm">
@@ -267,7 +267,7 @@ export function ProductForm({
         </div>
         <div className="flex gap-4">
           <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
-          <Button type="submit" className="bg-brand-purple hover:bg-brand-purple-deep" disabled={isSubmitting}>
+          <Button type="submit" className="bg-brand-ink hover:bg-brand-ink-deep" disabled={isSubmitting}>
             <Save className="h-4 w-4 mr-2" />
             {isSubmitting ? "Saving..." : "Save Product"}
           </Button>

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createOrderSchema } from "@/lib/validators/checkout";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createCodClient } from "@/lib/supabase/cod-client";
 import { quoteDelivery } from "@/lib/delivery";
 
@@ -16,7 +16,13 @@ export async function OPTIONS() {
   return NextResponse.json({}, { headers: corsHeaders });
 }
 
+/** A problem the customer can fix (shown to them as-is). */
+class OrderProblem extends Error {}
+
 export async function POST(req: Request) {
+  // Set once the order row exists, so a failure afterwards can remove the half-made order
+  let createdOrderId: string | null = null;
+  const supabase = createAdminClient();
   try {
     const body = await req.json();
     
@@ -36,8 +42,9 @@ export async function POST(req: Request) {
     const randomHex = Math.floor(Math.random() * 0xffff).toString(16).toUpperCase().padStart(4, "0");
     const orderNumber = `KA-${dateStr}-${randomHex}`;
 
-    const supabase = await createClient();
-    
+    // Server-only service client: guests may not read orders or update stock under RLS,
+    // so the anon client failed on insert().select() and silently skipped stock updates.
+    // Input is validated above and prices come from the database, never the client.
     // 1. Fetch product prices from DB
     const productIds = validatedData.items.map(i => i.productId);
     const { data: products } = await supabase.from("products").select("id, price, name, stock_quantity, delivery_fee").in("id", productIds);
@@ -47,9 +54,13 @@ export async function POST(req: Request) {
     // Check stock and calculate total
     for (const item of validatedData.items) {
       const dbProduct = products?.find((p: any) => p.id === item.productId);
-      if (!dbProduct) throw new Error(`Product not found: ${item.productId}`);
+      if (!dbProduct) throw new OrderProblem("One of the items in your cart is no longer available. Please remove it and try again.");
       if (dbProduct.stock_quantity < item.quantity) {
-        throw new Error(`Insufficient stock for ${dbProduct.name}`);
+        throw new OrderProblem(
+          dbProduct.stock_quantity > 0
+            ? `Only ${dbProduct.stock_quantity} of "${dbProduct.name}" left. Please lower the quantity.`
+            : `"${dbProduct.name}" is out of stock. Please remove it from your cart.`
+        );
       }
       calculatedSubtotal += (dbProduct.price * item.quantity);
     }
@@ -81,6 +92,7 @@ export async function POST(req: Request) {
     }).select().single();
 
     if (orderError) throw orderError;
+    createdOrderId = orderData.id;
 
     // 3. Insert Order Items & Deduct Stock
     const productDescriptions: string[] = [];
@@ -119,7 +131,6 @@ export async function POST(req: Request) {
       }
 
       // Deduct stock
-      await supabase.rpc('decrement_stock', { p_id: item.productId, qty: item.quantity }); // Need RPC for this, or just do an update
       await supabase.from("products").update({
         stock_quantity: (dbProduct?.stock_quantity || 0) - item.quantity
       }).eq("id", item.productId);
@@ -194,10 +205,31 @@ export async function POST(req: Request) {
     }, { headers: corsHeaders });
 
   } catch (error) {
-    console.error("Order creation failed:", error);
+    // Errors from Supabase are plain objects and Error fields are not enumerable: log them explicitly
+    const e = error as { message?: string; code?: string; details?: string; hint?: string };
+    console.error(
+      `Order creation failed: ${e?.message ?? String(error)}` +
+        (e?.code ? ` [${e.code}]` : "") +
+        (e?.details ? ` ${e.details}` : "") +
+        (e?.hint ? ` (hint: ${e.hint})` : "")
+    );
+
+    if (createdOrderId) {
+      // Don't leave a half-made order behind; its items and customizations cascade
+      await supabase.from("orders").delete().eq("id", createdOrderId);
+    }
+
+    const isProblem = error instanceof OrderProblem;
+    const isInvalid = (error as { name?: string })?.name === "ZodError";
     return NextResponse.json(
-      { error: "Failed to create order. Invalid data." },
-      { status: 400, headers: corsHeaders }
+      {
+        error: isProblem
+          ? (error as Error).message
+          : isInvalid
+            ? "Some of your details look incorrect. Please check the form and try again."
+            : "We couldn't place your order. Please try again, or order on WhatsApp.",
+      },
+      { status: isProblem ? 409 : isInvalid ? 400 : 500, headers: corsHeaders }
     );
   }
 }

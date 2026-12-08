@@ -110,7 +110,11 @@ export function CheckoutForm() {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to create order");
+        // The API explains what went wrong (e.g. an item ran out of stock)
+        const body = await response.json().catch(() => null);
+        setError(body?.error || "Something went wrong while placing your order. Please try again.");
+        setIsSubmitting(false);
+        return;
       }
 
       const result = await response.json();
@@ -299,9 +303,10 @@ export function CheckoutForm() {
         <div className="flex items-start space-x-3">
           <Checkbox 
             id="codConfirmed" 
-            checked={codConfirmed} 
+            // Always a boolean, so Base UI keeps it controlled from the first render
+            checked={codConfirmed === true}
             onCheckedChange={(checked) => setValue("codConfirmed", checked === true ? true : undefined as any, { shouldValidate: true })}
-            className="mt-1 h-5 w-5 rounded-md border-2 border-brand-ink/40 data-[state=checked]:bg-brand-ink data-[state=checked]:border-brand-ink"
+            className="mt-1 h-5 w-5 rounded-md border-2 border-brand-ink/40 data-checked:bg-brand-ink data-checked:border-brand-ink"
           />
           <div className="space-y-1.5 leading-none">
             <Label 

@@ -32,9 +32,11 @@ interface ProductDetailClientProps {
   product: Product;
   customizationFields: CustomizationField[];
   reviews: Review[];
+  /** Category landing page for the breadcrumb, if the product matches one */
+  collection?: { href: string; label: string };
 }
 
-export function ProductDetailClient({ product, customizationFields, reviews }: ProductDetailClientProps) {
+export function ProductDetailClient({ product, customizationFields, reviews, collection }: ProductDetailClientProps) {
   const mounted = useMounted();
   const toggleWishlist = useWishlistStore((s) => s.toggleItem);
   const isInWishlist = useWishlistStore((s) => s.isInWishlist(product.id));
@@ -106,7 +108,9 @@ export function ProductDetailClient({ product, customizationFields, reviews }: P
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center text-sm text-muted-foreground">
           <Link href="/" className="transition-colors hover:text-brand-ink">Home</Link>
           <ChevronRight className="mx-1.5 h-4 w-4 shrink-0" />
-          <Link href="/#shop" className="transition-colors hover:text-brand-ink">Shop</Link>
+          <Link href={collection?.href ?? "/#shop"} className="transition-colors hover:text-brand-ink">
+            {collection?.label ?? "Shop"}
+          </Link>
           <ChevronRight className="mx-1.5 h-4 w-4 shrink-0" />
           <span className="truncate font-medium text-foreground" aria-current="page">{product.name}</span>
         </nav>

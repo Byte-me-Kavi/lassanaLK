@@ -10,6 +10,7 @@ import { useCartStore } from "@/stores/cart-store";
 import { checkoutFormSchema, type CheckoutFormValues } from "@/lib/validators/checkout";
 import { SRI_LANKAN_DISTRICTS } from "@/lib/constants";
 import citiesData from "@/lib/cities.json";
+import { placedOrderKey, type PlacedOrderSummary } from "@/lib/whatsapp";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -113,7 +114,36 @@ export function CheckoutForm() {
       }
 
       const result = await response.json();
-      
+
+      // Keep a summary in this tab so the confirmation page can prefill the WhatsApp message.
+      // It never goes into the URL, so a guessed order number reveals nothing.
+      const summary: PlacedOrderSummary = {
+        orderNumber: result.orderNumber,
+        items: items.map((item) => ({
+          name: item.productName,
+          quantity: item.quantity,
+          customizations: item.customizations
+            .filter((c) => c.value)
+            .map((c) => ({ label: c.fieldLabel, value: String(c.value) })),
+        })),
+        subtotal: result.subtotal,
+        deliveryFee: result.deliveryFee,
+        total: result.total,
+        customer: {
+          name: data.customerName,
+          phone: data.customerPhone,
+          address: data.address,
+          city: data.city,
+          district: data.district,
+          notes: data.notes || undefined,
+        },
+      };
+      try {
+        sessionStorage.setItem(placedOrderKey(result.orderNumber), JSON.stringify(summary));
+      } catch {
+        // Storage can be blocked; the page then sends the order number only
+      }
+
       // Clear cart on success
       clearCart();
       

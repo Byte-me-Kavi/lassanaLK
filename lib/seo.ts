@@ -13,13 +13,17 @@ export function absoluteUrl(path = "/") {
 }
 
 export const SEO_COPY = {
-  defaultTitle: "Kandyan Arts | Pendants, Medals, Necklaces & Wall Art in Sri Lanka",
+  defaultTitle: "Kandyan Arts | Custom Name Pendants, Medals & Metal Wall Art in Sri Lanka",
   description:
-    "Pendants, medals, necklaces and metal wall art, crafted in Sri Lanka. Order online and pay cash on delivery anywhere in the island.",
+    "Custom name pendants, pendants, necklaces, custom medals and laser-cut metal wall art, made to order in Sri Lanka. Cash on delivery islandwide.",
   keywords: [
     "Kandyan Arts",
+    "kandyanarts.lk",
+    "custom name pendant",
+    "customized pendant Sri Lanka",
     "pendants Sri Lanka",
     "name pendant Sri Lanka",
+    "Sinhala name pendant",
     "custom medals Sri Lanka",
     "necklaces Sri Lanka",
     "metal wall art Sri Lanka",
@@ -43,7 +47,7 @@ export function storeJsonLd() {
         "@id": `${SITE_URL}/#store`,
         name: SITE_CONFIG.name,
         url: SITE_URL,
-        logo: absoluteUrl("/logo/kandyan-arts-k.png"),
+        logo: absoluteUrl("/logo/kandyan-arts-logo.png"),
         image: absoluteUrl("/opengraph-image"),
         description: SEO_COPY.description,
         slogan: SITE_CONFIG.tagline,

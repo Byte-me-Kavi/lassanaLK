@@ -60,6 +60,11 @@ export const metadata: Metadata = {
     title: SEO_COPY.defaultTitle,
     description: SEO_COPY.description,
   },
+  // Set GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION to the codes from Search Console / Bing Webmaster Tools
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   robots: {
     index: true,
     follow: true,

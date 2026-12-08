@@ -32,14 +32,14 @@ export function generateSlug(text: string): string {
 }
 
 /**
- * Generate an order number in format: LLK-YYYYMMDD-XXXX
+ * Generate an order number in format: KA-YYYYMMDD-XXXX
  * @param sequenceNumber - The daily sequence number
  */
 export function generateOrderNumber(sequenceNumber: number): string {
   const now = new Date();
   const date = now.toISOString().slice(0, 10).replace(/-/g, "");
   const seq = String(sequenceNumber).padStart(4, "0");
-  return `LLK-${date}-${seq}`;
+  return `KA-${date}-${seq}`;
 }
 
 /**

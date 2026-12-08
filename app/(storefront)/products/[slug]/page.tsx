@@ -6,6 +6,7 @@ import { ProductDetailClient } from "@/components/product/product-detail-client"
 import { JsonLd } from "@/components/seo/json-ld";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/constants";
+import { landingForProduct } from "@/lib/landing-pages";
 import type { Product, CustomizationField } from "@/lib/types";
 
 // Shared by generateMetadata and the page so the product is fetched once per request
@@ -37,11 +38,17 @@ function relationName(rel: unknown): string | undefined {
   return (one as { name?: string } | null | undefined)?.name ?? undefined;
 }
 
+/** Landing page that best matches this product, from its name and category. */
+function collectionFor(row: ProductRow) {
+  return landingForProduct({ name: row.name, slug: row.slug, category: row.category } as unknown as Product);
+}
+
 function metaDescription(row: ProductRow) {
   const text = row.seo_description || row.short_description || row.description || "";
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean) return clean.length > 158 ? `${clean.slice(0, 155).trimEnd()}…` : clean;
-  return `${row.name} from Kandyan Arts. Made to order in Sri Lanka and paid cash on delivery.`;
+  const collection = collectionFor(row);
+  return `${row.name}${collection ? ` – ${collection.label.toLowerCase()}` : ""} from Kandyan Arts. Made to order in Sri Lanka, delivered islandwide and paid cash on delivery.`;
 }
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -49,7 +56,13 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const { data: row } = await getProductRow(slug);
   if (!row) return { title: "Product not found", robots: { index: false } };
 
-  const title = row.seo_title || row.name;
+  // Add the category keyword when the product name doesn't already carry it
+  const collection = collectionFor(row);
+  const title =
+    row.seo_title ||
+    (collection && !row.name.toLowerCase().includes(collection.label.toLowerCase().replace(/s$/, ""))
+      ? `${row.name} – ${collection.label} Sri Lanka`
+      : `${row.name} – Sri Lanka`);
   const socialTitle = `${title} | Kandyan Arts`;
   const description = metaDescription(row);
   const image = primaryImageUrl(row);
@@ -177,8 +190,9 @@ export default async function ProductDetailPage(props: { params: Promise<{ slug:
   // Structured data: product, price, delivery and reviews for rich results
   const reviews = reviewsData || [];
   const productUrl = absoluteUrl(`/products/${product.slug}`);
-  const imageUrls = (product.images || []).map((img) => img.url).filter(Boolean);
+  const imageUrls = (product.images || []).map((img) => img.url).filter(Boolean).map((u) => absoluteUrl(u).replace(/ /g, "%20"));
   const deliveryFee = product.delivery_fee ?? 450;
+  const collection = collectionFor(productData);
   const productJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -233,7 +247,9 @@ export default async function ProductDetailPage(props: { params: Promise<{ slug:
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Shop", item: absoluteUrl("/#shop") },
+          collection
+            ? { "@type": "ListItem", position: 2, name: collection.label, item: absoluteUrl(`/${collection.slug}`) }
+            : { "@type": "ListItem", position: 2, name: "Shop", item: absoluteUrl("/") },
           { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
         ],
       },
@@ -247,6 +263,7 @@ export default async function ProductDetailPage(props: { params: Promise<{ slug:
         product={product}
         customizationFields={customizationFields}
         reviews={reviews}
+        collection={collection ? { href: `/${collection.slug}`, label: collection.label } : undefined}
       />
     </>
   );

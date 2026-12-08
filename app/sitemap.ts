@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { absoluteUrl } from "@/lib/seo";
+import { LANDING_PAGES } from "@/lib/landing-pages";
 
 // Rebuild hourly so new products appear without a redeploy
 export const revalidate = 3600;
@@ -30,9 +31,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: p.updated_at ? new Date(p.updated_at) : undefined,
       changeFrequency: "weekly",
       priority: 0.8,
-      images: primary?.url ? [primary.url] : undefined,
+      images: primary?.url ? [absoluteUrl(primary.url).replace(/ /g, "%20")] : undefined,
     };
   });
+
+  // Keyword landing pages rank for category searches, so they sit just below the home page
+  const landingEntries: MetadataRoute.Sitemap = LANDING_PAGES.map((l) => ({
+    url: absoluteUrl(`/${l.slug}`),
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
 
   return [
     ...STATIC_PAGES.map((page) => ({
@@ -40,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: page.changeFrequency,
       priority: page.priority,
     })),
+    ...landingEntries,
     ...productEntries,
   ];
 }

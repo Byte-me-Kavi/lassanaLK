@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
   description:
     "Kandyan Arts makes pendants, medals, necklaces and metal wall art in Sri Lanka. Order online and pay cash on delivery anywhere in the island.",
   // Set NEXT_PUBLIC_SITE_URL to the live domain in production
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://lassanalk.lk",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.kandyanarts.lk",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94755040704",
   currency: "LKR",
   currencySymbol: "Rs.",
@@ -97,9 +97,12 @@ export const NAV_LINKS = [
  */
 export const FOOTER_LINKS = {
   shop: [
-    { href: "/#shop", label: "All Products" },
-    { href: "/?sort=newest#shop", label: "New Arrivals" },
-    { href: "/?personalized=1#shop", label: "Custom Orders" },
+    { href: "/custom-name-pendants", label: "Custom Name Pendants" },
+    { href: "/pendants", label: "Pendants" },
+    { href: "/necklaces", label: "Necklaces" },
+    { href: "/medals", label: "Medals" },
+    { href: "/metal-wall-art", label: "Metal Wall Art" },
+    { href: "/personalized-gifts", label: "Personalized Gifts" },
   ],
   help: [
     { href: "/contact", label: "Contact" },

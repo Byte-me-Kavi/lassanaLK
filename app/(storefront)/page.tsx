@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { HomeHero } from "@/components/home/home-hero";
+import { LANDING_PAGES } from "@/lib/landing-pages";
 import { ActiveFilters, MobileFilterButton, ProductFilters } from "@/components/product/product-filters";
 import { ProductSort } from "@/components/product/product-sort";
 import { ProductCard } from "@/components/product/product-card";
@@ -9,9 +10,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { Product } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: { absolute: "Kandyan Arts | Pendants, Medals, Necklaces & Wall Art in Sri Lanka" },
+  title: { absolute: "Kandyan Arts | Custom Name Pendants, Medals & Metal Wall Art in Sri Lanka" },
   description:
-    "Shop pendants, medals, necklaces and laser-cut metal wall art from Kandyan Arts. Made to order in 3–7 business days and delivered anywhere in Sri Lanka with cash on delivery.",
+    "Custom name pendants, pendants, necklaces, custom medals and laser-cut metal wall art, made to order in Sri Lanka. Delivered islandwide with cash on delivery.",
   alternates: { canonical: "/" },
 };
 
@@ -146,6 +147,22 @@ export default async function HomePage(props: {
           </div>
         </div>
 
+        {/* Category pages: real links search engines can follow */}
+        <nav aria-label="Shop by category" className="mb-6 -mx-4 overflow-x-auto px-4 scrollbar-none">
+          <ul className="flex w-max gap-2">
+            {LANDING_PAGES.map((l) => (
+              <li key={l.slug}>
+                <Link
+                  href={`/${l.slug}`}
+                  className="press inline-flex h-9 items-center rounded-full border border-border bg-white px-4 text-sm font-medium text-brand-ink hover:border-brand-ink/40"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <div className="flex items-start gap-10 border-t border-border pt-8">
           {/* Desktop sidebar: short enough to read in one glance */}
           <aside
@@ -185,6 +202,30 @@ export default async function HomePage(props: {
                 </Link>
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* About the shop, in plain words: helps visitors and search engines */}
+      <section className="container-main mt-24" aria-labelledby="intro-heading">
+        <div className="grid gap-8 border-t border-border pt-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <h2 id="intro-heading" className="text-2xl md:text-3xl">
+            Custom jewelry, medals and metal art, made in Sri Lanka
+          </h2>
+          <div className="space-y-4 leading-[1.75] text-foreground/80">
+            <p>
+              Kandyan Arts makes{" "}
+              <Link href="/custom-name-pendants" className="font-medium text-brand-ink underline decoration-brand-accent underline-offset-4">custom name pendants</Link>,{" "}
+              <Link href="/pendants" className="font-medium text-brand-ink underline decoration-brand-accent underline-offset-4">pendants</Link> and{" "}
+              <Link href="/necklaces" className="font-medium text-brand-ink underline decoration-brand-accent underline-offset-4">necklaces</Link>,{" "}
+              <Link href="/medals" className="font-medium text-brand-ink underline decoration-brand-accent underline-offset-4">custom medals</Link> for events and awards, and{" "}
+              <Link href="/metal-wall-art" className="font-medium text-brand-ink underline decoration-brand-accent underline-offset-4">laser-cut metal wall art</Link>{" "}
+              for homes and offices. Every piece is made to order.
+            </p>
+            <p>
+              Add a name, a date, a logo or a photo, and we confirm the design with you on WhatsApp before we make it.
+              Orders are made in 3–7 business days, delivered islandwide in 1–3 days, and paid in cash on delivery.
+            </p>
           </div>
         </div>
       </section>

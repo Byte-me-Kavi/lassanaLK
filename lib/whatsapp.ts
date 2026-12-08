@@ -79,6 +79,55 @@ export function orderInquiryLink(orderNumber: string): string {
   );
 }
 
+/** What the customer just ordered, kept in their browser tab for the WhatsApp message. */
+export type PlacedOrderSummary = {
+  orderNumber: string;
+  items: { name: string; quantity: number; customizations: { label: string; value: string }[] }[];
+  subtotal: number;
+  deliveryFee: number;
+  total: number;
+  customer: { name: string; phone: string; address: string; city: string; district: string; notes?: string };
+};
+
+const rs = (n: number) => `Rs. ${new Intl.NumberFormat("en-LK").format(n)}`;
+
+/**
+ * Generate a WhatsApp link the customer sends right after checkout, carrying the full order.
+ * Falls back to the order number alone when the details are not available.
+ */
+export function orderPlacedLink(orderNumber: string, order?: PlacedOrderSummary | null): string {
+  if (!order) {
+    return createWhatsAppLink(
+      `Hi Kandyan Arts,\n\nI just placed an order on your website.\n\nOrder number: ${orderNumber}`
+    );
+  }
+
+  const lines = [`Hi Kandyan Arts,`, ``, `I just placed an order on your website.`, ``, `*Order ${order.orderNumber}*`];
+  for (const item of order.items) {
+    lines.push(`- ${item.name} x${item.quantity}`);
+    for (const c of item.customizations) lines.push(`   ${c.label}: ${c.value}`);
+  }
+  lines.push(
+    ``,
+    `Subtotal: ${rs(order.subtotal)}`,
+    `Delivery: ${order.deliveryFee ? rs(order.deliveryFee) : "Free"}`,
+    `*Total: ${rs(order.total)}* (cash on delivery)`,
+    ``,
+    `*Deliver to*`,
+    order.customer.name,
+    order.customer.address,
+    order.customer.city.toLowerCase() === order.customer.district.toLowerCase()
+      ? order.customer.city
+      : `${order.customer.city}, ${order.customer.district}`,
+    `Phone: ${order.customer.phone}`
+  );
+  if (order.customer.notes) lines.push(``, `Note: ${order.customer.notes}`);
+  return createWhatsAppLink(lines.join("\n"));
+}
+
+/** sessionStorage key for a placed order's summary. */
+export const placedOrderKey = (orderNumber: string) => `ka-order:${orderNumber}`;
+
 /**
  * Generate a WhatsApp link for admin to contact a customer.
  */

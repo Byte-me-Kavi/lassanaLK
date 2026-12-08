@@ -34,7 +34,7 @@ export async function POST(req: Request) {
 
     const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, "");
     const randomHex = Math.floor(Math.random() * 0xffff).toString(16).toUpperCase().padStart(4, "0");
-    const orderNumber = `LLK-${dateStr}-${randomHex}`;
+    const orderNumber = `KA-${dateStr}-${randomHex}`;
 
     const supabase = await createClient();
     
@@ -186,6 +186,10 @@ export async function POST(req: Request) {
       orderNumber,
       orderId: orderData.id,
       waybillId,
+      // Server-calculated amounts, so the WhatsApp summary shows what the customer will actually pay
+      subtotal: calculatedSubtotal,
+      deliveryFee,
+      total,
       message: "Order placed successfully"
     }, { headers: corsHeaders });
 

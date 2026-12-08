@@ -2,14 +2,14 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Kandyan Arts mark: a "K" crowned with a cobra hood (naga) and a Kandyan scroll.
+ * Kandyan Arts mark: a brass "K" with a Kandyan leaf scroll on the arm.
  * Transparent PNG, so it sits on white or dark green alike.
  */
 export function LogoMark({ className, priority }: { className?: string; priority?: boolean }) {
   return (
     <span className={cn("relative inline-block h-9 w-9 shrink-0", className)}>
       <Image
-        src="/logo/kandyan-arts-k.png"
+        src="/logo/kandyan-arts-logo.png"
         alt=""
         fill
         sizes="96px"

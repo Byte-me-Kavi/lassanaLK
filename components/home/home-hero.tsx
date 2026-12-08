@@ -1,35 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Banknote, MessageCircle, Truck } from "lucide-react";
+import { Banknote, MessageCircle, Truck } from "lucide-react";
 import { LogoMark } from "@/components/brand/logo";
 
 const PENDANT = "/images/pendants/WhatsApp Image 2026-10-05 at 21.59.06.jpeg";
-const WALL_ART = "/images/metal customize/jazz-band-metal-wall-art.jpg";
-const NECKLACE = "/splash-bg.jpg";
+// Stock photos, Pexels licence: medal pexels.com/photo/6120397 (n-voitkevich), plaque pexels.com/photo/6475236 (eva-bronzini)
+const MEDAL = "/images/hero/gold-medal.jpg";
+const PLAQUE = "/images/hero/engraved-brass-plaque.jpg";
 
-/** Small frosted label pinned to a photo tile. */
-function TileLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="absolute bottom-2.5 left-2.5 rounded-full bg-brand-ink-deep/70 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-accent-light backdrop-blur-sm">
-      {children}
-    </span>
-  );
-}
-
-/** A photo tile that rises in after `delay`. */
+/** A photo tile that links to its category and rises in after `delay`. */
 function Tile({
+  href,
   src,
   alt,
-  label,
   sizes,
   delay,
   className,
   imageClassName,
   priority,
 }: {
+  href: string;
   src: string;
   alt: string;
-  label?: string;
   sizes: string;
   delay: number;
   className?: string;
@@ -37,9 +29,11 @@ function Tile({
   priority?: boolean;
 }) {
   return (
-    <div
-      className={`relative overflow-hidden rounded-2xl ring-1 ring-brand-accent-light/20 ${className ?? ""}`}
-      style={{ animation: `rise-in 700ms var(--ease-out) ${delay}ms both` }}
+    <Link
+      href={href}
+      aria-label={alt}
+      className={`group relative block overflow-hidden rounded-2xl bg-brand-ink ${className ?? ""}`}
+      style={{ animation: `rise-in 600ms var(--ease-out) ${delay}ms both` }}
     >
       <Image
         src={src}
@@ -48,49 +42,45 @@ function Tile({
         priority={priority}
         quality={90}
         sizes={sizes}
-        className={`object-cover transition-transform duration-700 ease-out hover:scale-[1.04] ${imageClassName ?? ""}`}
+        className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${imageClassName ?? ""}`}
       />
-      {label && <TileLabel>{label}</TileLabel>}
-    </div>
+    </Link>
   );
 }
 
 /**
  * Home hero: statement and actions on the left, an offset photo mosaic on the right.
- * The mosaic's height follows the viewport (capped) so the hero stays above the fold.
+ * Phones get the same mosaic, shorter and without the offset. On larger screens its
+ * height follows the viewport (capped) so the hero stays above the fold.
  */
 export function HomeHero() {
   return (
     <section className="overflow-hidden bg-brand-ink-deep text-white">
-      <div className="container-main grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[1fr_auto] lg:gap-14 lg:py-12">
-        <div className="rise-in max-w-xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent-light sm:text-sm">
-            Crafted in Sri Lanka
-          </p>
-          <h1 className="mt-3 text-[2.4rem] leading-[1.04] text-white sm:text-5xl lg:text-6xl">
-            Pieces made to be kept.
+      <div className="container-main grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[1fr_auto] lg:gap-14">
+        <div className="max-w-xl">
+          <h1 className="text-[2.15rem] leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.5rem]">
+            Custom pendants, medals and wall art
           </h1>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-white/75 md:text-lg">
-            Pendants, medals, necklaces and metal wall art, made to order and delivered anywhere in the island.
-            Pay in cash when it arrives.
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/70 sm:text-base md:text-lg">
+            Made to order in Sri Lanka with your name, logo or photo, and delivered anywhere in the island.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:flex sm:flex-wrap">
             <Link
               href="#shop"
-              className="press inline-flex h-12 items-center gap-2 rounded-full bg-brand-accent-light px-7 text-[15px] font-semibold text-brand-ink-deep hover:bg-brand-accent-soft"
+              className="press inline-flex h-12 items-center justify-center rounded-full bg-brand-accent-light px-7 text-[15px] font-semibold text-brand-ink-deep hover:bg-brand-accent-soft"
             >
               Shop now
-              <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/?personalized=1#shop"
-              className="press inline-flex h-12 items-center rounded-full border border-white/25 px-7 text-[15px] font-semibold text-white hover:border-brand-accent-light hover:text-brand-accent-light"
+              className="press inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-7 text-[15px] font-semibold text-white hover:border-white/60"
             >
               Custom orders
             </Link>
           </div>
 
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-white/75">
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/65 sm:mt-8 sm:gap-x-6 sm:text-sm">
             <li className="flex items-center gap-2">
               <Banknote className="h-4 w-4 shrink-0 text-brand-accent-light" />
               Cash on delivery
@@ -106,60 +96,46 @@ export function HomeHero() {
           </ul>
         </div>
 
-        {/* Phones: a compact strip so the hero still fits one screen */}
-        <div className="grid grid-cols-3 gap-2.5 sm:hidden">
-          <Tile src={PENDANT} alt="Gold heart pendant" sizes="33vw" delay={150} className="aspect-square" priority />
-          <Tile src={WALL_ART} alt="Metal wall art" sizes="33vw" delay={250} className="aspect-square" />
-          <Tile src={NECKLACE} alt="Gold necklace on black satin" sizes="33vw" delay={350} className="aspect-square" imageClassName="object-[30%_center]" />
-        </div>
-
-        {/* Tablet and up: offset mosaic. Width follows the height via aspect ratio. */}
-        <div className="relative hidden aspect-[10/9] sm:block sm:h-[min(400px,calc(100svh-240px))] sm:min-h-72 lg:h-[min(480px,calc(100svh-220px))]">
-          {/* Thin gold arch, a nod to Kandyan doorways, framing the mosaic */}
-          <div
-            aria-hidden
-            className="absolute -right-3 -top-3 h-[62%] w-[56%] rounded-t-full border border-b-0 border-brand-accent-light/30"
-          />
-
-          <div className="relative grid h-full grid-cols-[1.05fr_1fr] gap-3">
-            {/* Left column: tall pendant, sits higher */}
+        {/* Mosaic: tall medal on the left; plaque over pendant + card on the right */}
+        <div className="aspect-[16/11] w-full sm:aspect-[10/9] sm:h-[min(400px,calc(100svh-240px))] sm:min-h-72 sm:w-auto lg:h-[min(480px,calc(100svh-220px))]">
+          <div className="grid h-full grid-cols-[1.05fr_1fr] gap-2.5 sm:gap-3">
             <Tile
-              src={PENDANT}
-              alt="Gold heart pendant set with a violet stone"
-              label="Pendants"
-              sizes="(max-width: 1024px) 220px, 270px"
-              delay={150}
-              className="mb-8 h-[calc(100%-2rem)]"
+              href="/medals"
+              src={MEDAL}
+              alt="Gold medal with a ribbon"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 220px, 270px"
+              delay={100}
+              className="h-full sm:mb-8 sm:h-[calc(100%-2rem)]"
+              imageClassName="object-[center_70%]"
               priority
             />
 
-            {/* Right column: drops lower for an offset rhythm */}
-            <div className="mt-8 flex min-h-0 flex-col gap-3">
+            <div className="flex min-h-0 flex-col gap-2.5 sm:mt-8 sm:gap-3">
               <Tile
-                src={WALL_ART}
-                alt="Laser-cut metal wall art of a jazz band"
-                label="Wall art"
-                sizes="(max-width: 1024px) 200px, 250px"
-                delay={280}
+                href="/metal-wall-art"
+                src={PLAQUE}
+                alt="Engraved brass plaque with a floral pattern"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 200px, 250px"
+                delay={200}
                 className="min-h-0 flex-[1.25]"
               />
-              <div className="grid min-h-0 flex-1 grid-cols-2 gap-3">
+              <div className="grid min-h-0 flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
                 <Tile
-                  src={NECKLACE}
-                  alt="Gold necklace on black satin"
-                  sizes="130px"
-                  delay={400}
+                  href="/custom-name-pendants"
+                  src={PENDANT}
+                  alt="Gold heart pendant set with a violet stone"
+                  sizes="(max-width: 640px) 50vw, 130px"
+                  delay={300}
                   className="h-full"
-                  imageClassName="object-[30%_center]"
                 />
                 <div
-                  className="flex h-full flex-col justify-between rounded-2xl bg-brand-accent-light p-3 text-brand-ink-deep"
-                  style={{ animation: "rise-in 700ms var(--ease-out) 520ms both" }}
+                  className="hidden h-full flex-col justify-between rounded-2xl bg-brand-accent-light p-3 text-brand-ink-deep sm:flex"
+                  style={{ animation: "rise-in 600ms var(--ease-out) 400ms both" }}
                 >
                   <LogoMark className="h-9 w-9" />
                   <p className="text-[13px] font-semibold leading-tight">
                     Made to order
-                    <span className="block font-normal opacity-75">in 3–7 days</span>
+                    <span className="block font-normal opacity-75">in 3 to 7 days</span>
                   </p>
                 </div>
               </div>

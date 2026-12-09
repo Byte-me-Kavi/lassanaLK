@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Banknote, MessageCircle, Truck } from "lucide-react";
-import { LogoMark } from "@/components/brand/logo";
 
+const NECKLACE = "/images/chains/chain-design-2.jpg";
 const PENDANT = "/images/pendants/WhatsApp Image 2026-10-05 at 21.59.06.jpeg";
-// Stock photos, Pexels licence: medal pexels.com/photo/6120397 (n-voitkevich), plaque pexels.com/photo/6475236 (eva-bronzini)
-const MEDAL = "/images/hero/gold-medal.jpg";
+// Our own medal work. Plaque: stock photo, Pexels licence, pexels.com/photo/6475236 (eva-bronzini)
+const MEDAL = "/images/medals/gold-winners-medal-in-hand.jpg";
 const PLAQUE = "/images/hero/engraved-brass-plaque.jpg";
 
 /** A photo tile that links to its category and rises in after `delay`. */
@@ -96,17 +96,17 @@ export function HomeHero() {
           </ul>
         </div>
 
-        {/* Mosaic: tall medal on the left; plaque over pendant + card on the right */}
+        {/* Mosaic: tall medal on the left; plaque over pendant + necklace on the right */}
         <div className="aspect-[16/11] w-full sm:aspect-[10/9] sm:h-[min(400px,calc(100svh-240px))] sm:min-h-72 sm:w-auto lg:h-[min(480px,calc(100svh-220px))]">
           <div className="grid h-full grid-cols-[1.05fr_1fr] gap-2.5 sm:gap-3">
             <Tile
               href="/medals"
               src={MEDAL}
-              alt="Gold medal with a ribbon"
+              alt="Gold winner's medal made by Kandyan Arts, held in a hand"
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 220px, 270px"
               delay={100}
               className="h-full sm:mb-8 sm:h-[calc(100%-2rem)]"
-              imageClassName="object-[center_70%]"
+              imageClassName="object-[45%_62%]"
               priority
             />
 
@@ -119,25 +119,24 @@ export function HomeHero() {
                 delay={200}
                 className="min-h-0 flex-[1.25]"
               />
-              <div className="grid min-h-0 flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+              <div className="grid min-h-0 flex-1 grid-cols-2 gap-2.5 sm:gap-3">
                 <Tile
                   href="/custom-name-pendants"
                   src={PENDANT}
                   alt="Gold heart pendant set with a violet stone"
-                  sizes="(max-width: 640px) 50vw, 130px"
+                  sizes="(max-width: 640px) 25vw, 130px"
                   delay={300}
                   className="h-full"
                 />
-                <div
-                  className="hidden h-full flex-col justify-between rounded-2xl bg-brand-accent-light p-3 text-brand-ink-deep sm:flex"
-                  style={{ animation: "rise-in 600ms var(--ease-out) 400ms both" }}
-                >
-                  <LogoMark className="h-9 w-9" />
-                  <p className="text-[13px] font-semibold leading-tight">
-                    Made to order
-                    <span className="block font-normal opacity-75">in 3 to 7 days</span>
-                  </p>
-                </div>
+                <Tile
+                  href="/necklaces"
+                  src={NECKLACE}
+                  alt="Gold rope chain necklace on cream satin"
+                  sizes="(max-width: 640px) 25vw, 130px"
+                  delay={400}
+                  className="h-full"
+                  imageClassName="object-[38%_center]"
+                />
               </div>
             </div>
           </div>

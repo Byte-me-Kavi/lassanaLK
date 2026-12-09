@@ -4,9 +4,9 @@ import { Banknote, MessageCircle, Truck } from "lucide-react";
 
 const NECKLACE = "/images/chains/chain-design-2.jpg";
 const PENDANT = "/images/pendants/WhatsApp Image 2026-10-05 at 21.59.06.jpeg";
-// Our own medal work. Plaque: stock photo, Pexels licence, pexels.com/photo/6475236 (eva-bronzini)
+// All our own work
 const MEDAL = "/images/medals/gold-winners-medal-in-hand.jpg";
-const PLAQUE = "/images/hero/engraved-brass-plaque.jpg";
+const PLAQUE = "/images/plaques/engraved-gold-award-plaque-blue-velvet-box.jpg";
 
 /** A photo tile that links to its category and rises in after `delay`. */
 function Tile({
@@ -112,12 +112,13 @@ export function HomeHero() {
 
             <div className="flex min-h-0 flex-col gap-2.5 sm:mt-8 sm:gap-3">
               <Tile
-                href="/metal-wall-art"
+                href="/products/engraved-award-plaque"
                 src={PLAQUE}
-                alt="Engraved brass plaque with a floral pattern"
+                alt="Engraved gold award plaque in a blue velvet presentation box"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 200px, 250px"
                 delay={200}
                 className="min-h-0 flex-[1.25]"
+                imageClassName="object-[center_58%]"
               />
               <div className="grid min-h-0 flex-1 grid-cols-2 gap-2.5 sm:gap-3">
                 <Tile

@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 
 import { WALLET_DESIGNS } from "@/lib/wallet-designs";
 import { CROWN, CROWN_BALLS, lemniscate } from "@/components/product/pendant-ornaments";
-import { WALLET_FONTS, fontCss, loadFont, type FontSpec } from "@/components/product/preview-fonts";
+import { WALLET_FONTS, fontCss, fontsReady, type FontSpec } from "@/components/product/preview-fonts";
 
 // Layout in SVG units: the wallet front, with the nameplate in the lower right like the catalogue photos
 const W = { x: 40, y: 34, w: 400, h: 292, r: 26 };
@@ -44,7 +44,7 @@ export function WalletPreview({ design, names, className }: WalletPreviewProps) 
 
   useEffect(() => {
     let alive = true;
-    Promise.all([loadFont(plateFont), loadFont(WALLET_FONTS.script), loadFont(WALLET_FONTS.serifItalic)]).then(
+    fontsReady([plateFont, WALLET_FONTS.script, WALLET_FONTS.serifItalic]).then(
       () => alive && setFontReady(true)
     );
     return () => {

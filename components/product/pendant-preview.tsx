@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { getPendantDesign, type PendantDesign, type PreviewKey } from "@/lib/pendant-designs";
-import { FONT_FAMILY, graphemes, loadFont } from "@/components/product/preview-fonts";
+import { FONT_FAMILY, fontsReady, graphemes, isWebKitOnly, loadFont } from "@/components/product/preview-fonts";
 import {
   F,
   ORNAMENTS,
@@ -162,12 +162,23 @@ export function PendantPreview({ design, names, className }: PendantPreviewProps
   const family = style ? FONT_FAMILY[style.font] : "";
   const accent = style?.accentFont ? FONT_FAMILY[style.accentFont] : "";
   const [fontReady, setFontReady] = useState(false);
+  // WebKit (Safari, all iPhone browsers) gets the gold without the lighting filter
+  const [plainMetal, setPlainMetal] = useState(false);
+  const [, redraw] = useState(0);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+
+  useEffect(() => {
+    setPlainMetal(isWebKitOnly());
+  }, []);
 
   useEffect(() => {
     if (!family) return;
     let alive = true;
-    Promise.all([loadFont(family), accent && loadFont(accent)]).then(() => alive && setFontReady(true));
+    fontsReady([family, accent]).then(() => alive && setFontReady(true));
+    // If the font arrives after the timeout, measure and draw again with it
+    Promise.all([loadFont(family), accent && loadFont(accent)])
+      .then(() => alive && redraw((n) => n + 1))
+      .catch(() => undefined);
     return () => {
       alive = false;
     };
@@ -194,7 +205,11 @@ export function PendantPreview({ design, names, className }: PendantPreviewProps
           className="mx-auto block h-auto max-h-56 w-full"
           role="img"
           aria-label={`Preview of ${cleanNames.join(" and ")}${typeof design === "number" ? ` in design ${design}` : ""}`}
-          style={{ animation: "fade-blur-in 400ms var(--ease-out) both" }}
+          style={{
+            animation: "fade-blur-in 400ms var(--ease-out) both",
+            // Stand-in for the filter's shadow where the filter is skipped
+            filter: plainMetal ? "drop-shadow(1px 2px 2px rgba(0,0,0,0.7))" : undefined,
+          }}
         >
           <defs>
             <linearGradient id={gold} gradientUnits="userSpaceOnUse" x1="0" y1={drawing.box.y0} x2="0" y2={drawing.box.y1}>
@@ -231,7 +246,7 @@ export function PendantPreview({ design, names, className }: PendantPreviewProps
 
           {drawing.pieces.some((pc) => pc.behind) && (
             <>
-              <g fill={`url(#${gold})`} stroke={`url(#${gold})`} filter={`url(#${metal})`}>
+              <g fill={`url(#${gold})`} stroke={`url(#${gold})`} filter={plainMetal ? undefined : `url(#${metal})`}>
                 {drawing.pieces.map((pc, i) => pc.behind && <g key={i}>{pc.node}</g>)}
               </g>
               {/* Cut the name out of the piece behind it so it reads as raised lettering */}
@@ -245,7 +260,7 @@ export function PendantPreview({ design, names, className }: PendantPreviewProps
             </>
           )}
 
-          <g fill={`url(#${gold})`} stroke={`url(#${gold})`} filter={`url(#${metal})`}>
+          <g fill={`url(#${gold})`} stroke={`url(#${gold})`} filter={plainMetal ? undefined : `url(#${metal})`}>
             {drawing.layout.lines.map((line) => (
               <text
                 key={line.y}

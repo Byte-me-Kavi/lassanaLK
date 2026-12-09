@@ -12,6 +12,9 @@ interface ProductGalleryProps {
 
 export function ProductGallery({ images, productName }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  // Photos noticeably taller than they are wide (e.g. plaques) are shown whole
+  // over a blurred copy of themselves instead of being cropped by the frame.
+  const [tall, setTall] = useState<Record<string, boolean>>({});
 
   const displayImages = images.length > 0 ? images : [{ id: "fallback", url: "/placeholder.jpg", is_primary: true }];
   const hasMany = displayImages.length > 1;
@@ -26,20 +29,41 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-3 md:max-w-none">
       <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl border border-border bg-white md:aspect-square">
-        {displayImages.map((image, idx) => (
-          <Image
-            key={image.id}
-            src={image.url}
-            alt={idx === activeIndex ? `${productName}, photo ${idx + 1} of ${displayImages.length}` : ""}
-            fill
-            priority={idx === 0}
-            sizes="(max-width: 768px) 90vw, 40vw"
-            className={cn(
-              "object-cover transition-opacity duration-400 ease-out",
-              idx === activeIndex ? "opacity-100" : "opacity-0"
-            )}
-          />
-        ))}
+        {displayImages.map((image, idx) => {
+          const isTall = tall[image.id];
+          return (
+            <div
+              key={image.id}
+              className={cn(
+                "absolute inset-0 transition-opacity duration-400 ease-out",
+                idx === activeIndex ? "opacity-100" : "opacity-0"
+              )}
+            >
+              {isTall && (
+                <Image
+                  src={image.url}
+                  alt=""
+                  fill
+                  sizes="160px"
+                  aria-hidden="true"
+                  className="scale-110 object-cover opacity-70 blur-2xl"
+                />
+              )}
+              <Image
+                src={image.url}
+                alt={idx === activeIndex ? `${productName}, photo ${idx + 1} of ${displayImages.length}` : ""}
+                fill
+                priority={idx === 0}
+                sizes="(max-width: 768px) 90vw, 40vw"
+                onLoad={(e) => {
+                  const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                  if (w && h / w > 1.15) setTall((t) => (t[image.id] ? t : { ...t, [image.id]: true }));
+                }}
+                className={isTall ? "object-contain" : "object-cover"}
+              />
+            </div>
+          );
+        })}
 
         {hasMany && (
           <>

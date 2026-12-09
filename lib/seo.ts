@@ -34,7 +34,7 @@ export const SEO_COPY = {
   ],
 };
 
-/** Phone in international format, e.g. +94755040704 */
+/** Phone in international format, e.g. +94762553405 */
 export const PHONE_E164 = `+${SITE_CONFIG.whatsappNumber.replace(/\D/g, "")}`;
 
 /** Organisation / online store — rendered once on every storefront page. */

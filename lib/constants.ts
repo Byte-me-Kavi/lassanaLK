@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
     "Kandyan Arts makes pendants, medals, necklaces and metal wall art in Sri Lanka. Order online and pay cash on delivery anywhere in the island.",
   // Set NEXT_PUBLIC_SITE_URL to the live domain in production
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.kandyanarts.lk",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94755040704",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94762553405",
   currency: "LKR",
   currencySymbol: "Rs.",
   defaultDeliveryFee: 350,
@@ -122,7 +122,7 @@ export const FOOTER_LINKS = {
  */
 export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/profile.php?id=61555918591535",
-  whatsapp: `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94755040704"}`,
+  whatsapp: `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94762553405"}`,
 } as const;
 
 /**

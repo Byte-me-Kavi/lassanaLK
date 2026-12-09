@@ -61,6 +61,27 @@ export function loadFont(f: FontSpec | string) {
   return fontLoads.get(css)!;
 }
 
+/**
+ * Resolves when the fonts have loaded, or after `ms` regardless, so a slow or failed font
+ * download (common on phones) never leaves a preview blank. It then draws with the fallback face.
+ */
+export function fontsReady(fonts: (FontSpec | string | false | undefined | null)[], ms = 2500): Promise<void> {
+  const loads = fonts.filter(Boolean).map((f) => loadFont(f as FontSpec | string).catch(() => undefined));
+  return Promise.race([Promise.all(loads).then(() => undefined), new Promise<void>((r) => setTimeout(r, ms))]);
+}
+
+/**
+ * Safari and every iPhone/iPad browser (all WebKit). WebKit can drop SVG lighting filters
+ * entirely, which leaves the gold lettering invisible on the dark preview.
+ */
+export function isWebKitOnly(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const desktopSafari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android|Firefox|FxiOS/.test(ua);
+  return ios || desktopSafari;
+}
+
 /** Split text into what a reader sees as letters (keeps Sinhala vowel signs with their consonant) */
 export function graphemes(text: string): string[] {
   if (typeof Intl !== "undefined" && "Segmenter" in Intl) {

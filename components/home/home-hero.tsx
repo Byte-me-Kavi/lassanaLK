@@ -2,7 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Banknote, MessageCircle, Truck } from "lucide-react";
 
-const NECKLACE = "/images/chains/chain-design-2.jpg";
+// Widened copy (satin extended at the sides) so the whole chain fits the wide tile
+const NECKLACE = "/images/chains/chain-design-2-wide.jpg";
+// Short clip of a finished name pendant in hand (portrait; cropped by object-cover)
+const NAME_PENDANT_VIDEO = "/videos/gold-name-pendant-shani.mp4";
+const NAME_PENDANT_POSTER = "/videos/gold-name-pendant-shani-poster.jpg";
 const PENDANT = "/images/pendants/WhatsApp Image 2026-10-05 at 21.59.06.jpeg";
 // All our own work
 const MEDAL = "/images/medals/gold-winners-medal-in-hand.jpg";
@@ -43,6 +47,46 @@ function Tile({
         quality={90}
         sizes={sizes}
         className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${imageClassName ?? ""}`}
+      />
+    </Link>
+  );
+}
+
+/** A silent looping video tile, cropped to fill its slot like the photo tiles. */
+function VideoTile({
+  href,
+  src,
+  poster,
+  label,
+  delay,
+  className,
+  videoClassName,
+}: {
+  href: string;
+  src: string;
+  poster: string;
+  label: string;
+  delay: number;
+  className?: string;
+  videoClassName?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-label={label}
+      className={`group relative block overflow-hidden rounded-2xl bg-brand-ink ${className ?? ""}`}
+      style={{ animation: `rise-in 600ms var(--ease-out) ${delay}ms both` }}
+    >
+      <video
+        src={src}
+        poster={poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${videoClassName ?? ""}`}
       />
     </Link>
   );
@@ -96,47 +140,58 @@ export function HomeHero() {
           </ul>
         </div>
 
-        {/* Mosaic: tall medal on the left; plaque over pendant + necklace on the right */}
+        {/* Mosaic: medal over necklace on the left; name pendant over plaque + pendant on the right */}
         <div className="aspect-[16/11] w-full sm:aspect-[10/9] sm:h-[min(400px,calc(100svh-240px))] sm:min-h-72 sm:w-auto lg:h-[min(480px,calc(100svh-220px))]">
           <div className="grid h-full grid-cols-[1.05fr_1fr] gap-2.5 sm:gap-3">
-            <Tile
-              href="/medals"
-              src={MEDAL}
-              alt="Gold winner's medal made by Kandyan Arts, held in a hand"
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 220px, 270px"
-              delay={100}
-              className="h-full sm:mb-8 sm:h-[calc(100%-2rem)]"
-              imageClassName="object-[45%_62%]"
-              priority
-            />
+            <div className="flex min-h-0 flex-col gap-2.5 sm:mb-8 sm:gap-3">
+              <Tile
+                href="/medals"
+                src={MEDAL}
+                alt="Gold winner's medal made by Kandyan Arts, held in a hand"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 220px, 270px"
+                delay={100}
+                className="min-h-0 flex-[1.7]"
+                imageClassName="object-[45%_60%]"
+                priority
+              />
+              <Tile
+                href="/necklaces"
+                src={NECKLACE}
+                alt="Gold rope chain necklace on cream satin"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 220px, 270px"
+                delay={400}
+                className="min-h-0 flex-1"
+                imageClassName="object-center"
+              />
+            </div>
 
             <div className="flex min-h-0 flex-col gap-2.5 sm:mt-8 sm:gap-3">
-              <Tile
-                href="/products/engraved-award-plaque"
-                src={PLAQUE}
-                alt="Engraved gold award plaque in a blue velvet presentation box"
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 200px, 250px"
+              <VideoTile
+                href="/custom-name-pendants"
+                src={NAME_PENDANT_VIDEO}
+                poster={NAME_PENDANT_POSTER}
+                label="Gold name pendant made with the name Shani, held in hand"
                 delay={200}
                 className="min-h-0 flex-[1.25]"
-                imageClassName="object-[center_58%]"
+                videoClassName="object-[42%_58%]"
               />
               <div className="grid min-h-0 flex-1 grid-cols-2 gap-2.5 sm:gap-3">
                 <Tile
-                  href="/custom-name-pendants"
-                  src={PENDANT}
-                  alt="Gold heart pendant set with a violet stone"
+                  href="/products/engraved-award-plaque"
+                  src={PLAQUE}
+                  alt="Engraved gold award plaque in a blue velvet presentation box"
                   sizes="(max-width: 640px) 25vw, 130px"
                   delay={300}
                   className="h-full"
+                  imageClassName="object-[48%_center]"
                 />
                 <Tile
-                  href="/necklaces"
-                  src={NECKLACE}
-                  alt="Gold rope chain necklace on cream satin"
+                  href="/pendants"
+                  src={PENDANT}
+                  alt="Gold heart pendant set with a violet stone"
                   sizes="(max-width: 640px) 25vw, 130px"
-                  delay={400}
+                  delay={500}
                   className="h-full"
-                  imageClassName="object-[38%_center]"
                 />
               </div>
             </div>

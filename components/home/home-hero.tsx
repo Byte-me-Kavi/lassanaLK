@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Banknote, MessageCircle, Truck } from "lucide-react";
+import { Banknote, MessageCircle, Snowflake, Truck } from "lucide-react";
+import styles from "./christmas.module.css";
 
 // Widened copy (satin extended at the sides) so the whole chain fits the wide tile
 const NECKLACE = "/images/chains/chain-design-2-wide.jpg";
@@ -99,26 +100,30 @@ function VideoTile({
  */
 export function HomeHero() {
   return (
-    <section className="overflow-hidden bg-brand-ink-deep text-white">
-      <div className="container-main grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[1fr_auto] lg:gap-14">
+    <section className={styles.hero}>
+      <div className="container-main relative grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[1fr_auto] lg:gap-14">
         <div className="max-w-xl">
+          <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent-light">
+            <Snowflake aria-hidden className="size-5" />
+            Christmas gifts
+          </p>
           <h1 className="text-[2.15rem] leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.5rem]">
             Custom pendants, medals and wall art
           </h1>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/70 sm:text-base md:text-lg">
-            Made to order in Sri Lanka with your name, logo or photo, and delivered anywhere in the island.
+            Make it personal this Christmas with a name, logo or photo. Made to order in Sri Lanka and delivered islandwide.
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:flex sm:flex-wrap">
             <Link
               href="#shop"
-              className="press inline-flex h-12 items-center justify-center rounded-full bg-brand-accent-light px-7 text-[15px] font-semibold text-brand-ink-deep hover:bg-brand-accent-soft"
+              className="press inline-flex h-12 items-center justify-center rounded-full bg-brand-accent-light px-2 text-[15px] font-semibold text-brand-ink-deep hover:bg-brand-accent-soft sm:px-7"
             >
               Shop now
             </Link>
             <Link
               href="/?personalized=1#shop"
-              className="press inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-7 text-[15px] font-semibold text-white hover:border-white/60"
+              className="press inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-2 text-[15px] font-semibold text-white hover:border-white/60 sm:px-7"
             >
               Custom orders
             </Link>

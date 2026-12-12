@@ -1,0 +1,63 @@
+.banner {
+  color: white;
+  background: linear-gradient(105deg, #77132a, #ac2036 48%, #77132a);
+}
+
+.hero {
+  color: white;
+  background: radial-gradient(ellipse at 80% 20%, #195946, var(--brand-ink-deep) 75%);
+}
+
+/* Two irregular fields of snow, behind the content and outside the tab order. */
+.banner,
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.banner::before,
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -180px -24px 0;
+  background:
+    radial-gradient(circle at 7% 14%, white 1px, transparent 2px),
+    radial-gradient(circle at 56% 6%, white 1.5px, transparent 2px),
+    radial-gradient(circle at 30% 35%, white 1px, transparent 1.5px),
+    radial-gradient(circle at 87% 58%, white 2px, transparent 3px),
+    radial-gradient(circle at 18% 90%, white 2px, transparent 2.5px),
+    radial-gradient(circle at 63% 73%, white 1px, transparent 2px);
+  background-size: 253px 180px;
+  opacity: 0.42;
+}
+
+.banner::before {
+  background-size: 177px 78px;
+  mask-image: linear-gradient(to right, black, transparent 32% 68%, black);
+}
+
+.hero::after {
+  z-index: -1;
+  background-size: 139px 120px;
+  opacity: 0.2;
+  mask-image: linear-gradient(100deg, transparent 15%, black 50%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: snowfall 15s linear infinite;
+  }
+  .hero::after {
+    animation: snowfall 10s linear infinite;
+    top: -120px;
+    --fall: 120px;
+  }
+}
+
+@keyframes snowfall {
+  50% { transform: translate(14px, calc(var(--fall, 180px) / 2)); }
+  to { transform: translateY(var(--fall, 180px)); }
+}

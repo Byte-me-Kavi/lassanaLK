@@ -12,6 +12,7 @@ import { useMounted } from "@/hooks/use-hooks";
 import { MobileNav } from "./mobile-nav";
 import { SearchDialog } from "./search-dialog";
 import { Logo } from "@/components/brand/logo";
+import { ChristmasBanner } from "@/components/home/christmas-banner";
 
 const iconButton =
   "press relative flex h-10 w-10 items-center justify-center rounded-full text-brand-ink hover:bg-brand-sand/70";
@@ -39,9 +40,13 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-brand-ink-deep px-4 py-2 text-center text-[13px] text-white/85">
-        Cash on delivery anywhere in Sri Lanka<span className="hidden sm:inline">. Pay when your order arrives</span>.
-      </div>
+      {pathname === "/" ? (
+        <ChristmasBanner />
+      ) : (
+        <div className="bg-brand-ink-deep px-4 py-2 text-center text-[13px] text-white/85">
+          Cash on delivery anywhere in Sri Lanka<span className="hidden sm:inline">. Pay when your order arrives</span>.
+        </div>
+      )}
 
       <header
         className={cn(

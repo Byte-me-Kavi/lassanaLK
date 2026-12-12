@@ -6,7 +6,7 @@ export const alt = "Kandyan Arts — pendants, medals, necklaces and wall art, c
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const logo = await readFile(join(process.cwd(), "public/logo/kandyan-arts-logo.png"), "base64");
+const logo = await readFile(join(process.cwd(), "public/logo/kandyan-arts-badge.png"), "base64");
 const logoSrc = `data:image/png;base64,${logo}`;
 
 const INK = "#0F3B2C";

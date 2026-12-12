@@ -47,7 +47,7 @@ export function storeJsonLd() {
         "@id": `${SITE_URL}/#store`,
         name: SITE_CONFIG.name,
         url: SITE_URL,
-        logo: absoluteUrl("/logo/kandyan-arts-logo.png"),
+        logo: absoluteUrl("/logo/kandyan-arts-badge.png"),
         image: absoluteUrl("/opengraph-image"),
         description: SEO_COPY.description,
         slogan: SITE_CONFIG.tagline,

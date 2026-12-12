@@ -101,7 +101,8 @@ function VideoTile({
 export function HomeHero() {
   return (
     <section className={styles.hero}>
-      <div className="container-main relative grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[1fr_auto] lg:gap-14">
+      <div aria-hidden="true" className={styles.lights} />
+      <div className="container-main relative grid items-center gap-8 pt-12 pb-8 sm:py-12 lg:grid-cols-[1fr_auto] lg:gap-14">
         <div className="max-w-xl">
           <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent-light">
             <Snowflake aria-hidden className="size-5" />

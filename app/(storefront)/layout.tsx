@@ -1,3 +1,4 @@
+import styles from "@/components/home/christmas.module.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
@@ -18,7 +19,8 @@ export default function StorefrontLayout({
     <>
       <JsonLd data={storeJsonLd()} />
       <Header />
-      <main className="flex-1">{children}</main>
+      <div aria-hidden="true" className={styles.snow} />
+      <main className="flex-1 [--header-offset:9.5rem]">{children}</main>
       <Footer />
       <WhatsAppButton />
       <CartDrawer />

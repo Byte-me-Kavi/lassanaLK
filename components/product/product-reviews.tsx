@@ -86,7 +86,7 @@ export function ProductReviews({ productId, initialReviews }: { productId: strin
   const shownRating = hoverRating || rating;
 
   return (
-    <section id="reviews" className="mt-20 scroll-mt-24 border-t border-border pt-14" aria-labelledby="reviews-heading">
+    <section id="reviews" className="mt-20 scroll-mt-(--header-offset) border-t border-border pt-14" aria-labelledby="reviews-heading">
       <div className="grid gap-12 lg:grid-cols-[1fr_400px] lg:gap-16">
         {/* Review list */}
         <div>
@@ -135,7 +135,7 @@ export function ProductReviews({ productId, initialReviews }: { productId: strin
         </div>
 
         {/* Review form */}
-        <div className="h-fit rounded-2xl border border-border bg-white p-6 lg:sticky lg:top-24">
+        <div className="h-fit rounded-2xl border border-border bg-white p-6 lg:sticky lg:top-(--header-offset)">
           {!hasReviewed ? (
             <>
               <h3>Write a review</h3>

@@ -117,7 +117,7 @@ export function ProductDetailClient({ product, customizationFields, reviews, col
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
           {/* Gallery — kept compact so the details stay in view */}
-          <div className="h-fit md:sticky md:top-24">
+          <div className="h-fit md:sticky md:top-(--header-offset)">
             <ProductGallery images={product.images || []} productName={product.name} />
           </div>
 

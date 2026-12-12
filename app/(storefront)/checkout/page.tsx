@@ -31,7 +31,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* Order Summary Sidebar (Right) */}
-          <aside className="w-full lg:w-[45%] shrink-0 order-1 lg:order-2 lg:sticky lg:top-24 bg-white/50 backdrop-blur-md p-6 lg:p-10 rounded-3xl border border-brand-ink/10 shadow-sm mt-8 lg:mt-0">
+          <aside className="w-full lg:w-[45%] shrink-0 order-1 lg:order-2 lg:sticky lg:top-(--header-offset) bg-white/50 backdrop-blur-md p-6 lg:p-10 rounded-3xl border border-brand-ink/10 shadow-sm mt-8 lg:mt-0">
             <OrderSummary />
             
             <div className="mt-8 flex items-start gap-4 p-5 rounded-2xl bg-brand-sand/30 text-brand-ink border border-brand-ink/10">

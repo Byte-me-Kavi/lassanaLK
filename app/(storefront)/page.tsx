@@ -126,7 +126,7 @@ export default async function HomePage(props: {
     <div className="min-h-screen pb-24">
       <HomeHero />
 
-      <section id="shop" className="container-main scroll-mt-24 pt-16 md:pt-24" aria-labelledby="shop-heading">
+      <section id="shop" className="container-main scroll-mt-(--header-offset) pt-16 md:pt-24" aria-labelledby="shop-heading">
         {/* Section heading + toolbar */}
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -167,7 +167,7 @@ export default async function HomePage(props: {
           {/* Desktop sidebar: short enough to read in one glance */}
           <aside
             aria-label="Filters"
-            className="sticky top-24 hidden max-h-[calc(100vh-7rem)] w-56 shrink-0 overflow-y-auto pr-1 scrollbar-none lg:block"
+            className="sticky top-(--header-offset) hidden max-h-[calc(100vh-var(--header-offset)-1rem)] w-56 shrink-0 overflow-y-auto pr-1 scrollbar-none lg:block"
           >
             <Suspense fallback={<div className="h-96" />}>
               <ProductFilters materials={materials} categories={categories} />

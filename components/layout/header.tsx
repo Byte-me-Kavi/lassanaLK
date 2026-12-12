@@ -40,14 +40,6 @@ export function Header() {
 
   return (
     <>
-      {pathname === "/" ? (
-        <ChristmasBanner />
-      ) : (
-        <div className="bg-brand-ink-deep px-4 py-2 text-center text-[13px] text-white/85">
-          Cash on delivery anywhere in Sri Lanka<span className="hidden sm:inline">. Pay when your order arrives</span>.
-        </div>
-      )}
-
       <header
         className={cn(
           "sticky top-0 z-50 w-full border-b bg-white/90 backdrop-blur-lg transition-[box-shadow,border-color] duration-300",
@@ -56,8 +48,9 @@ export function Header() {
             : "border-border"
         )}
       >
+        <ChristmasBanner />
         <div className="container-main">
-          <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4 lg:h-18 lg:grid-cols-[auto_1fr_auto]">
+          <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-4 lg:h-18 lg:grid-cols-[auto_1fr_auto]">
             {/* Mobile: menu */}
             <div className="flex items-center lg:hidden">
               <button
@@ -76,7 +69,7 @@ export function Header() {
               className="press flex shrink-0 items-center justify-self-center lg:justify-self-start"
               aria-label="Kandyan Arts home"
             >
-              <Logo priority className="text-lg lg:text-xl" markClassName="h-10 w-10 lg:h-11 lg:w-11" />
+              <Logo priority className="text-sm min-[375px]:text-lg lg:text-xl" markClassName="size-8 min-[375px]:size-10 lg:h-11 lg:w-11" />
             </Link>
 
             {/* Desktop navigation */}
